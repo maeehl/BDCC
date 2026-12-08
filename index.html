@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de componentes de PC</title>
+<style>
+:root{--bg:hsl(225 60% 98%);--card:hsl(0 0% 100%);--ink:hsl(228 28% 17%);--mute:hsl(228 12% 38%);--line:hsl(228 30% 88%);--hover:hsl(228 40% 94%);
+--a-s:36%;--a-l:31%;--t-s:42%;--t1-l:96.5%;--t2-l:93%;--e-s:28%;--e-l:87%;
+--ga:hsl(220 32% 36%);--gb:hsl(290 26% 42%);--bg1:hsl(270 45% 96.5%);--bg2:hsl(190 45% 95.5%);--shadow:0 6px 20px hsl(228 40% 50% / .09);color-scheme:light}
+:root[data-theme="dark"]{--bg:hsl(232 22% 8%);--card:hsl(232 18% 12%);--ink:hsl(220 25% 92%);--mute:hsl(222 12% 68%);--line:hsl(232 16% 22%);--hover:hsl(232 16% 17%);
+--a-s:50%;--a-l:76%;--t-s:16%;--t1-l:13.5%;--t2-l:17%;--e-s:20%;--e-l:27%;
+--ga:hsl(205 50% 76%);--gb:hsl(310 38% 78%);--bg1:hsl(265 22% 11%);--bg2:hsl(200 22% 10%);--shadow:0 6px 24px #0007;color-scheme:dark}
+/* Cada familia de color: --h es el tono; el resto se calcula según el tema */
+.k{--acc:hsl(var(--h) var(--a-s) var(--a-l));--tint:hsl(var(--h) var(--t-s) var(--t1-l));--tint2:hsl(var(--h) var(--t-s) var(--t2-l));--edge:hsl(var(--h) var(--e-s) var(--e-l))}
+.k-main{--h:250}.k-info{--h:262}.k-pais{--h:140}.k-est{--h:48}.k-tie{--h:305}
+.k-cpu{--h:215}.k-gpu{--h:272}.k-mb{--h:160}.k-psu{--h:32}.k-ram{--h:338}.k-ssd{--h:190}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(900px 520px at 0% 0%,var(--bg1),transparent 60%),radial-gradient(800px 520px at 100% 100%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+h1{font-size:1.8rem;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ga);background:linear-gradient(90deg,var(--ga),var(--gb));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h3{font-size:1.1rem;margin:18px 0 4px;color:var(--acc)}
+.banner{border:1px solid var(--edge);border-radius:18px;padding:14px 18px;margin:0 0 20px;background:var(--tint)}
+.banner p{margin:0;color:var(--ink)}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.ql{font-size:1.2rem;font-weight:800;margin:0 0 12px;color:var(--acc)}
+label{display:block;margin:12px 0 4px}
+label.lbl{font-weight:800;color:var(--acc);margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;accent-color:var(--acc)}
+.row label{display:flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.pais,.tl select{border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.pais{width:100%;max-width:320px;padding:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.tile{border:1px solid var(--edge);border-radius:18px;padding:12px;background:var(--tint);transition:box-shadow .15s,transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile.sel{box-shadow:0 0 0 2px var(--acc),var(--shadow)}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;min-height:30px}
+.tn{font-weight:800;color:var(--acc)}
+.tl select{padding:3px 6px}
+.tb{display:flex;gap:10px;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.timg{flex:none;width:96px;height:96px;border:1px solid var(--edge);border-radius:14px;background:var(--tint2);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.tdesc{flex:1;border:1px solid var(--edge);border-radius:14px;padding:8px 10px;font-size:.88rem;line-height:1.45;color:var(--mute);background:var(--card);display:block}
+.item{display:flex;gap:14px;border:1px solid var(--edge);background:var(--tint);border-radius:18px;padding:14px;margin-top:12px}
+.ico{flex:none;width:84px;height:84px;border-radius:14px;background:var(--tint2);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.item b{display:block}
+.item p{margin:2px 0;color:var(--mute);font-size:.93rem}
+.item .use{color:var(--ink);margin:6px 0 2px}
+.item .mix{font-size:.9rem;margin:4px 0}
+.mix b{display:inline;color:var(--acc)}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--edge);background:var(--tint2);color:var(--acc);border-radius:999px;padding:1px 10px;margin-right:6px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk a{padding:4px 12px;border:1px solid var(--edge);background:var(--card);border-radius:999px;text-decoration:none;color:var(--acc);font-weight:700;font-size:.88rem}
+.lk a:hover{background:var(--tint2)}
+details.guia{border:1px solid var(--edge);border-radius:18px;padding:12px 16px;margin:12px 0;background:var(--tint2)}
+details.guia summary{cursor:pointer;font-weight:800;color:var(--acc)}
+details.guia ul{margin:8px 0 4px;padding-left:20px}
+details.guia li{margin:5px 0;font-size:.93rem}
+details.guia .tip{margin:10px 0 2px;font-size:.93rem;border-left:3px solid var(--acc);padding-left:10px}
+.note{color:var(--mute);font-size:.9rem;margin-top:8px}
+html{scroll-behavior:smooth}
+section+section{margin-top:22px}
+.k-ok{--h:145}.k-warn{--h:40}.k-bad{--h:2}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.cmp-img{border:1px solid var(--edge);border-radius:22px;background:var(--tint);padding:12px}
+.cmp-img svg{width:100%;height:auto;display:block}
+.part{transition:opacity .2s,filter .2s}
+.has .part:not(.on){opacity:.3}
+.part.s-ok{filter:drop-shadow(0 0 5px hsl(145 70% 55%))}
+.part.s-warn{filter:drop-shadow(0 0 6px hsl(40 95% 58%))}
+.part.s-bad{filter:drop-shadow(0 0 7px hsl(0 90% 62%))}
+.cmp-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.cmp>div{min-width:0}
+#compatL .cmp{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.cb{position:relative}
+.cbb{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--edge);background:var(--tint);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;text-align:left}
+.cbb:hover,.cbb[aria-expanded=true]{border-color:var(--acc)}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--card);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.cbt{flex:1;min-width:0}
+.cbt small{display:block;color:var(--mute);font-size:.75rem;line-height:1.1}
+.cbt>span{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbt>span.ph{font-weight:600;color:var(--mute)}
+.chev{color:var(--acc);font-weight:800}
+.cbp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.cbp input{width:100%;padding:9px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.cbp ul{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto}
+.cbp li{padding:8px 10px;border-radius:10px;cursor:pointer;font-size:.93rem}
+.cbp li small{display:block;color:var(--mute);font-size:.78rem}
+.cbp li.act,.cbp li:hover{background:var(--tint2)}
+.clr{border:1px solid var(--edge);background:none;color:var(--mute);border-radius:999px;padding:4px 14px;margin-top:10px;font:inherit;cursor:pointer}
+.clr:hover{color:var(--ink);border-color:var(--acc)}
+.fd{display:flex;gap:10px;border:1px solid var(--edge);background:var(--tint);border-radius:16px;padding:10px 14px;margin-top:10px}
+.fd .ic{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--card);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.fd b{display:block}
+.fd p{margin:2px 0 0;color:var(--mute);font-size:.93rem}
+.fd.vd{align-items:center;background:var(--tint2);font-size:1.05rem}
+@media(max-width:700px){.cmp,#compatL .cmp{grid-template-columns:1fr}}
+.k-pop{--h:88}
+.pop{position:fixed;right:18px;bottom:18px;z-index:50;width:min(360px,calc(100vw - 24px));border:1px solid var(--edge);background:var(--tint2);border-radius:20px;padding:16px 18px 16px 16px;box-shadow:var(--shadow),0 10px 34px hsl(var(--h) 40% 30% / .25);display:flex;gap:12px;transition:opacity .25s,transform .25s,visibility .25s;animation:popin .5s ease .8s both}
+.pop.off{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+.pop .pi{flex:none;width:38px;height:38px;border-radius:12px;background:var(--tint);border:1px solid var(--edge);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.pop p{margin:0 0 10px;padding-right:12px;font-size:.93rem;line-height:1.45}
+.pop b{color:var(--acc)}
+.pop .go{border:0;background:var(--acc);color:var(--card);font:inherit;font-weight:700;border-radius:999px;padding:7px 16px;cursor:pointer}
+.pop .go:hover{filter:brightness(1.1)}
+.pop .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);font-size:1.2rem;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}
+.pop .x:hover{color:var(--ink);background:var(--tint)}
+@keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:600px){.pop{right:12px;left:12px;bottom:12px;width:auto}}
+.menu-wrap{position:relative}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.burger:hover{border-color:var(--ga)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow);display:grid;gap:4px}
+.menu[hidden],.mi[hidden]{display:none}
+.k-lap{--h:12}.k-lram{--h:338}.k-lssd{--h:190}.k-rep{--h:120}
+.k-cable{--h:28}.k-adapt{--h:190}.k-periph{--h:88}.k-acc{--h:205}
+.mdl{width:100%;margin:0 0 8px;padding:7px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.mi{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left;white-space:nowrap}
+.mi:hover{background:var(--tint)}
+.mic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--tint2);border:1px solid var(--edge);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.k-scr{--h:272}.k-kb{--h:215}.k-bat{--h:120}.k-chg{--h:32}
+.lp{border:1px solid var(--edge);background:var(--tint);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.lp>b{color:var(--acc)}
+.lpg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.lpg label{font-size:.82rem;color:var(--mute);margin:0;font-weight:600}
+.lpg select{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+@media(max-width:480px){.lpg{grid-template-columns:1fr}}
+.gl{border-bottom:1.5px dotted var(--acc);cursor:help}
+.gl:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+#gtip{position:fixed;z-index:95;max-width:min(260px,calc(100vw - 16px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.84rem;line-height:1.4;box-shadow:var(--shadow);pointer-events:none}
+#usado,.foot{margin-top:22px}
+.foot{text-align:center;color:var(--mute);font-size:.88rem;padding:6px 8px}
+.rbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+.rbtn:hover{border-color:var(--ga)}
+.rtxt{width:100%;max-width:560px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.82rem;padding:8px;margin:6px 0}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.toolbox button,.toolbtn{border:1px solid var(--edge);background:var(--card);color:var(--acc);border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.toolbox button:hover,.toolbtn:hover{background:var(--tint2)}
+.build-note,.warning{border:1px solid var(--edge);background:var(--tint);border-radius:16px;padding:12px 14px;margin:12px 0}
+.warning{border-color:hsl(40 65% 58%);background:var(--tint2)}
+.warning b{color:var(--acc)}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}}
+@media(max-width:480px){.item{flex-direction:column}}
+</style>
+</head>
+<body class="k k-main">
+<main>
+<header>
+<h1>Buscador de componentes</h1>
+<div class="menu-wrap">
+<button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu" hidden aria-label="Opciones">
+<button type="button" class="mi k k-main" id="theme"><span class="mic" id="themeIc"></span><span id="themeLbl">Modo oscuro</span></button>
+<button type="button" class="mi k k-lap" id="miMode"><span class="mic" id="miModeIc"></span><span id="miModeLbl">Buscar laptops</span></button>
+<button type="button" class="mi k k-est" id="miUsado"><span class="mic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Guía para comprar usado</span></button>
+<button type="button" class="mi k k-pop" id="miCompat"><span class="mic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span><span>Ir a Compatibilidad</span></button>
+</nav>
+</div>
+</header>
+<div class="banner k k-info"><p>¿Primera vez eligiendo piezas? Tranquilo, nadie nace sabiendo. Elige un componente y te explico en palabras simples para qué sirve, qué nivel es cada modelo y con qué se combina, antes de que lo busques en las tiendas. Sirve para armar un PC, repararlo o restaurarlo.</p></div>
+
+<section>
+<div class="ql">¿Qué buscas?</div>
+<div class="tiles" id="tiles"></div>
+
+<label class="lbl k k-est">Estado</label>
+<div class="row k k-est">
+<label><input type="radio" name="est" value="any" checked> Cualquiera</label>
+<label><input type="radio" name="est" value="used"> Solo usado</label>
+<label><input type="radio" name="est" value="new"> Solo nuevo</label>
+</div>
+
+<p class="note" id="usedHint" hidden style="margin-top:2px">Comprar usado es buena idea, pero con cuidado: <a href="#usado" style="color:var(--acc)">lee la guía para no caer en estafas</a>.</p>
+<label class="lbl k k-pais" for="pais">País</label>
+<select id="pais" class="pais k k-pais"></select>
+<p class="note" id="paisNote" hidden style="margin-top:6px">Elegimos tu país según tu navegador. Puedes cambiarlo.</p>
+
+<label class="lbl k k-tie">Tiendas</label>
+<div class="row k k-tie" id="stores"></div>
+<p class="note" id="intl"></p>
+
+<div id="out"><p class="note">Elige un componente para ver los modelos recomendados.</p></div>
+</section>
+
+<section id="compat" class="k k-main">
+<div class="ql">Compatibilidad</div>
+<p class="note" style="margin:0 0 4px">En este apartado podrás ver si el elemento que elegiste, o que estás buscando, es compatible con tu PC.</p>
+<div class="build-note">
+<b>¿Quieres un punto de partida?</b>
+<div class="toolbox" id="buildPresets" aria-label="Armados de ejemplo"></div>
+<p class="note" style="margin-bottom:0">Son ejemplos para practicar; confirma siempre el modelo exacto y los requisitos de cada pieza.</p>
+</div>
+<div class="cmp">
+<div class="cmp-img k k-info">
+<svg id="pcsvg" xmlns="http://www.w3.org/2000/svg" viewBox="28 28 584 596" role="img" aria-label="Esquema de un PC con sus seis componentes numerados" font-family="Segoe UI, system-ui, Arial, sans-serif">
+<rect x="90" y="600" width="70" height="12" rx="4" fill="hsl(232 16% 24%)"/><rect x="480" y="600" width="70" height="12" rx="4" fill="hsl(232 16% 24%)"/>
+<rect x="40" y="40" width="560" height="560" rx="20" fill="hsl(232 18% 11%)" stroke="hsl(232 16% 32%)" stroke-width="3"/><rect x="50" y="50" width="540" height="540" rx="14" fill="none" stroke="hsl(232 16% 18%)" stroke-width="2"/><path d="M50 503H590" stroke="hsl(232 16% 30%)" stroke-width="3"/>
+<g id="p-mb" class="part">
+<rect x="60" y="62" width="440" height="430" rx="14" fill="hsl(160 32% 17%)" stroke="hsl(160 70% 76%)" stroke-width="3"/>
+<path d="M82 120H140M82 140H120M450 100V150M470 100V150" stroke="hsl(160 40% 32%)" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="82" y="474" font-size="16" font-weight="700" fill="hsl(160 70% 76%)" letter-spacing="1">PLACA MADRE</text>
+<rect x="70" y="400" width="420" height="10" rx="3" fill="hsl(160 25% 11%)" stroke="hsl(160 70% 76%)" stroke-width="1.5"/>
+<circle cx="82" cy="84" r="14" fill="hsl(160 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="82" y="85" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">3</text>
+</g>
+<g id="p-cpu" class="part">
+<rect x="130" y="110" width="100" height="100" rx="10" fill="hsl(215 55% 38%)" stroke="hsl(215 70% 76%)" stroke-width="3"/><rect x="150" y="130" width="60" height="60" rx="6" fill="hsl(215 55% 52%)" stroke="hsl(215 70% 76%)" stroke-width="2"/>
+<text x="180" y="161" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">CPU</text>
+<circle cx="130" cy="110" r="14" fill="hsl(215 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="130" y="111" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">1</text>
+</g>
+<g id="p-ram" class="part">
+<rect x="290" y="92" width="16" height="140" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="293" y="102" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="293" y="136" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="293" y="170" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="314" y="92" width="16" height="140" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="317" y="102" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="317" y="136" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="317" y="170" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="338" y="92" width="16" height="140" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="341" y="102" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="341" y="136" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="341" y="170" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="362" y="92" width="16" height="140" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="365" y="102" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="365" y="136" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="365" y="170" width="10" height="26" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<circle cx="326" cy="78" r="14" fill="hsl(338 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="326" y="79" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">5</text>
+</g>
+<g id="p-ssd" class="part">
+<rect x="120" y="250" width="116" height="26" rx="4" fill="hsl(190 55% 34%)" stroke="hsl(190 70% 76%)" stroke-width="2.5"/><rect x="150" y="254" width="24" height="18" rx="2" fill="hsl(190 50% 20%)" stroke="hsl(190 70% 76%)" stroke-width="1.2"/><rect x="180" y="254" width="24" height="18" rx="2" fill="hsl(190 50% 20%)" stroke="hsl(190 70% 76%)" stroke-width="1.2"/>
+<text x="221" y="264" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#fff">SSD</text>
+<circle cx="120" cy="250" r="14" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="120" y="251" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">6</text>
+</g>
+<g id="p-gpu" class="part">
+<rect x="80" y="320" width="400" height="72" rx="10" fill="hsl(272 55% 40%)" stroke="hsl(272 70% 76%)" stroke-width="3"/>
+<circle cx="175" cy="356" r="25" fill="hsl(272 45% 28%)" stroke="hsl(272 70% 76%)" stroke-width="2.5"/><path d="M158 356H192M175 339V373M163.1 344.1L186.9 367.9M186.9 344.1L163.1 367.9" stroke="hsl(272 70% 76%)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="175" cy="356" r="4.5" fill="hsl(272 70% 76%)"/>
+<circle cx="290" cy="356" r="25" fill="hsl(272 45% 28%)" stroke="hsl(272 70% 76%)" stroke-width="2.5"/><path d="M273 356H307M290 339V373M278.1 344.1L301.9 367.9M301.9 344.1L278.1 367.9" stroke="hsl(272 70% 76%)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="290" cy="356" r="4.5" fill="hsl(272 70% 76%)"/>
+<circle cx="405" cy="356" r="25" fill="hsl(272 45% 28%)" stroke="hsl(272 70% 76%)" stroke-width="2.5"/><path d="M388 356H422M405 339V373M393.1 344.1L416.9 367.9M416.9 344.1L393.1 367.9" stroke="hsl(272 70% 76%)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="405" cy="356" r="4.5" fill="hsl(272 70% 76%)"/>
+<text x="116" y="357" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">GPU</text>
+<circle cx="80" cy="320" r="14" fill="hsl(272 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="80" y="321" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">2</text>
+</g>
+<g id="p-psu" class="part">
+<path d="M360 549C540 549 570 420 500 300" fill="none" stroke="hsl(32 80% 62%)" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M300 516C300 468 478 470 478 392" fill="none" stroke="hsl(32 80% 62%)" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<rect x="62" y="516" width="298" height="66" rx="10" fill="hsl(32 55% 38%)" stroke="hsl(32 70% 76%)" stroke-width="3"/>
+<circle cx="118" cy="549" r="24" fill="hsl(32 45% 26%)" stroke="hsl(32 70% 76%)" stroke-width="2.5"/><path d="M102 549H134M118 533V565M106.8 537.8L129.2 560.2M129.2 537.8L106.8 560.2" stroke="hsl(32 70% 76%)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="118" cy="549" r="4.5" fill="hsl(32 70% 76%)"/>
+<text x="250" y="545" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#fff">PSU</text><text x="250" y="566" text-anchor="middle" font-size="12" fill="hsl(32 90% 88%)">vatios (W)</text>
+<circle cx="62" cy="516" r="14" fill="hsl(32 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="62" y="517" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">4</text>
+</g></svg>
+</div>
+<div><div class="cmp-list" id="cmpList"></div><button type="button" class="clr" id="cmpClr" hidden>Borrar selección</button></div>
+</div>
+<div id="cmpOut"></div>
+<div class="warning k k-est">
+<b>Importante: revisa las medidas antes de comprar.</b>
+<p class="note">Este verificador no puede confirmar si las piezas caben físicamente. Compara las fichas exactas de la tienda y del fabricante: formato de la placa y gabinete; largo, alto y grosor de la tarjeta de video; espacio para el enfriador del procesador, su socket y la memoria; tamaño de la fuente y espacio para ventiladores o radiadores. Los nombres parecidos no garantizan que sean las mismas versiones.</p>
+<p class="note"><b>Si las medidas o especificaciones no coinciden, o no las puedes confirmar, no lo compres.</b> Pregunta a la tienda o al fabricante antes de pagar.</p>
+</div>
+<div class="toolbox">
+<button type="button" class="toolbtn" id="shareBuild">Crear enlace para compartir</button>
+</div>
+<label for="shareLink">Enlace de esta configuración</label>
+<textarea id="shareLink" class="rtxt" rows="2" readonly placeholder="El enlace solo incluirá las piezas necesarias para revisar la configuración."></textarea>
+<p class="note tool-status" id="shareStatus" role="status"></p>
+</section>
+
+<section id="compatL" class="k k-lap" hidden>
+<div class="ql">Compatibilidad</div>
+<p class="note" style="margin:0 0 4px">En este apartado podrás ver si la pieza que elegiste, o que estás buscando, es compatible con tu laptop. Primero cuéntanos un poco de ella.</p>
+<div class="cmp">
+<div class="cmp-img k k-info">
+<svg id="lapsvg" xmlns="http://www.w3.org/2000/svg" viewBox="4 4 692 732" role="img" aria-label="Esquema de una laptop con sus seis piezas numeradas" font-family="Segoe UI, system-ui, Arial, sans-serif">
+
+
+<rect x="10" y="10" width="680" height="720" rx="22" fill="hsl(232 18% 11%)" stroke="hsl(232 16% 32%)" stroke-width="3"/>
+<text x="350" y="34" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(222 12% 62%)" letter-spacing="2">POR FUERA</text>
+<g id="p-scr" class="part">
+<rect x="130" y="48" width="360" height="215" rx="12" fill="hsl(232 16% 20%)" stroke="hsl(232 16% 40%)" stroke-width="3"/>
+<rect x="145" y="61" width="330" height="189" rx="5" fill="hsl(272 50% 36%)" stroke="hsl(272 70% 76%)" stroke-width="2.5"/>
+<rect x="160" y="76" width="130" height="14" rx="3" fill="hsl(272 50% 52%)"/><rect x="160" y="100" width="300" height="8" rx="3" fill="hsl(272 50% 48%)" opacity=".7"/><rect x="160" y="116" width="240" height="8" rx="3" fill="hsl(272 50% 48%)" opacity=".7"/>
+<text x="310" y="185" text-anchor="middle" dominant-baseline="central" font-size="27.5" font-weight="700" fill="#fff" >PANTALLA</text>
+<circle cx="130" cy="48" r="14" fill="hsl(272 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="130" y="49" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">1</text>
+</g>
+<rect x="300" y="263" width="60" height="7" rx="2" fill="hsl(232 16% 30%)"/>
+<rect x="90" y="270" width="440" height="110" rx="12" fill="hsl(232 16% 22%)" stroke="hsl(232 16% 40%)" stroke-width="3"/>
+<g id="p-kb" class="part">
+<rect x="112" y="280" width="396" height="70" rx="6" fill="hsl(215 50% 30%)" stroke="hsl(215 70% 76%)" stroke-width="2.5"/>
+<rect x="128" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="154" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="180" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="206" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="232" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="258" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="284" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="310" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="336" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="362" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="388" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="414" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="440" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="466" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="128" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="154" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="180" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="206" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="232" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="258" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="284" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="310" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="336" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="362" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="388" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="414" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="440" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="466" y="298" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="128" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="154" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="180" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="206" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="232" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="258" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="284" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="310" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="336" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="362" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="388" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="414" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="440" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="466" y="310" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="128" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="154" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="180" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="206" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="232" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="258" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="284" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="310" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="336" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="362" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="388" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="414" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="440" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<rect x="466" y="322" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
+<text x="310" y="341" text-anchor="middle" dominant-baseline="central" font-size="13.8" font-weight="700" fill="#fff" >TECLADO</text>
+<circle cx="112" cy="280" r="14" fill="hsl(215 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="112" y="281" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">2</text>
+</g>
+<rect x="270" y="357" width="100" height="16" rx="4" fill="hsl(232 16% 28%)" stroke="hsl(232 16% 40%)" stroke-width="1.5"/>
+<g id="p-chg" class="part">
+<rect x="526" y="310" width="10" height="22" rx="2" fill="hsl(32 60% 44%)" stroke="hsl(32 70% 76%)" stroke-width="1.5"/>
+<path d="M536 321H578" fill="none" stroke="hsl(32 70% 76%)" stroke-width="4" stroke-linecap="round"/>
+<rect x="578" y="294" width="80" height="54" rx="8" fill="hsl(32 50% 38%)" stroke="hsl(32 70% 76%)" stroke-width="3"/>
+<rect x="658" y="304" width="16" height="7" rx="2" fill="hsl(32 70% 76%)"/><rect x="658" y="331" width="16" height="7" rx="2" fill="hsl(32 70% 76%)"/>
+<text x="618" y="321" text-anchor="middle" dominant-baseline="central" font-size="13.1" font-weight="700" fill="#fff" >CARGADOR</text>
+<circle cx="578" cy="294" r="14" fill="hsl(32 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="578" y="295" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">4</text>
+</g>
+<path d="M40 396H660" stroke="hsl(232 16% 28%)" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="350" y="416" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(222 12% 62%)" letter-spacing="2">POR DENTRO (vista desde abajo)</text>
+<rect x="90" y="432" width="440" height="284" rx="18" fill="hsl(232 18% 13%)" stroke="hsl(232 16% 34%)" stroke-width="3"/>
+<rect x="106" y="448" width="408" height="130" rx="10" fill="hsl(160 32% 17%)" stroke="hsl(160 70% 76%)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="126" y="466" width="56" height="56" rx="6" fill="hsl(160 38% 27%)" stroke="hsl(160 70% 76%)" stroke-width="2"/>
+<text x="154" y="494" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(160 70% 76%)" >CPU</text>
+<path d="M182 494H214" stroke="hsl(232 16% 40%)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="240" cy="494" r="26" fill="hsl(232 16% 20%)" stroke="hsl(232 16% 40%)" stroke-width="2.5"/><path d="M240 474V514M220 494H260M226 480L254 508M254 480L226 508" stroke="hsl(232 16% 40%)" stroke-width="2" stroke-linecap="round"/><circle cx="240" cy="494" r="4" fill="hsl(232 16% 40%)"/>
+<text x="126" y="566" text-anchor="start" dominant-baseline="central" font-size="13.1" font-weight="700" fill="hsl(160 70% 76%)" >Placa madre y procesador: vienen soldados</text>
+<g id="p-ram" class="part">
+<rect x="296" y="464" width="196" height="24" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="312" y="468" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="354" y="468" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="396" y="468" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="438" y="468" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="296" y="494" width="196" height="24" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
+<rect x="312" y="498" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="354" y="498" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="396" y="498" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<rect x="438" y="498" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
+<circle cx="296" cy="464" r="14" fill="hsl(338 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="296" y="465" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">5</text>
+</g>
+<g id="p-ssd" class="part">
+<rect x="296" y="526" width="196" height="24" rx="3" fill="hsl(190 60% 34%)" stroke="hsl(190 70% 76%)" stroke-width="2"/>
+<rect x="312" y="530" width="34" height="16" rx="2" fill="hsl(190 50% 20%)" stroke="hsl(190 70% 76%)" stroke-width="1"/>
+<rect x="354" y="530" width="34" height="16" rx="2" fill="hsl(190 50% 20%)" stroke="hsl(190 70% 76%)" stroke-width="1"/>
+<rect x="396" y="530" width="34" height="16" rx="2" fill="hsl(190 50% 20%)" stroke="hsl(190 70% 76%)" stroke-width="1"/>
+<text x="466" y="538" text-anchor="middle" dominant-baseline="central" font-size="13.8" font-weight="700" fill="#fff" >SSD</text>
+<circle cx="296" cy="526" r="14" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="296" y="527" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">6</text>
+</g>
+<path d="M450 646C486 646 484 610 484 578" fill="none" stroke="hsl(232 16% 40%)" stroke-width="4" stroke-linecap="round"/>
+<g id="p-bat" class="part">
+<rect x="106" y="598" width="336" height="102" rx="10" fill="hsl(120 45% 30%)" stroke="hsl(120 70% 76%)" stroke-width="3"/><rect x="442" y="634" width="10" height="30" rx="2" fill="hsl(120 70% 76%)"/>
+<rect x="120" y="610" width="96" height="78" rx="6" fill="hsl(120 45% 38%)" stroke="hsl(120 70% 76%)" stroke-width="1.5"/>
+<rect x="224" y="610" width="96" height="78" rx="6" fill="hsl(120 45% 38%)" stroke="hsl(120 70% 76%)" stroke-width="1.5"/>
+<rect x="328" y="610" width="96" height="78" rx="6" fill="hsl(120 45% 38%)" stroke="hsl(120 70% 76%)" stroke-width="1.5"/>
+<text x="274" y="649" text-anchor="middle" dominant-baseline="central" font-size="22.5" font-weight="700" fill="#fff" stroke="hsl(120 40% 14%)" stroke-width="4" paint-order="stroke">BATERÍA</text>
+<circle cx="106" cy="598" r="14" fill="hsl(120 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="106" y="599" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">3</text>
+</g>
+<path d="M492 476H548" stroke="hsl(338 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="476" r="11" fill="hsl(338 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="477" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">5</text><text x="584" y="476" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(338 70% 76%)">Memoria RAM</text>
+<path d="M492 538H548" stroke="hsl(190 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="538" r="11" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="539" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">6</text><text x="584" y="538" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(190 70% 76%)">SSD</text>
+<path d="M452 649H548" stroke="hsl(120 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="649" r="11" fill="hsl(120 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="650" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">3</text><text x="584" y="649" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(120 70% 76%)">Batería</text>
+<text x="680" y="722" text-anchor="end" dominant-baseline="central" font-size="13.1" font-weight="700" fill="hsl(222 12% 62%)" >Esquema de una laptop</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxYWRhMThkYS03NDg2LTQ5ZGYtODk3ZS1lYTVmM2FkMzdlYmIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaE4N30E5aPHpTNKjHDk3yxIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2NGIxZjdmYS02NDQ5LTQ0ZTctYmM2OC0wYzVhZGI3M2Y5MzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJBvHeX6YvSibP0niQkbMVwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXTiMjY6J1HsGUl02wBV/ZqiMhQ41CwUGEtdeZekLmiakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFXqnxAXPHk0V0osK0rUTsgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMoiU9rNG4Vo3iS2N+WKq9WII8T3oIpUkfRbV0+W2n6jZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTbMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFhZGExOGRhLTc0ODYtNDlkZi04OTdlLWVhNWYzYWQzN2ViYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM2MzU0NjI0LWQ1MTQtNGFkYS1hYTA0LTJjNDkzNDk1OGVlNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBdOIyNjonUewZSXTbAFX9mqIyFDjULBQYS115l6QuaJqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggb3DsCmr7nyOXq7nlWutY7dkko7JJ5hEIEevQdHXb3w+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggN6yA0WDG+o12u2Hnem4QVu9+tznH7JvpKWUdXT4udIh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFY1Emseth5ZD3GToCtaJd0c7pXCWwwDgJ8aZzp/BrgckN/23FIBhuS41pFdQYPvAQZSfMqAYYCJx5Vxl/nL1+o=</c2pa:manifest></metadata></svg>
+</div>
+<div>
+<div class="lp k k-lap"><b>Tu laptop</b>
+<div class="lpg">
+<label>¿De qué año es?<select id="lcYear"><option value="">No sé</option><option value="old">Antes de 2016</option><option value="mid">2016 a 2022</option><option value="new">2022 o más</option></select></label>
+<label>¿Qué disco trae?<select id="lcDisk"><option value="">No sé</option><option value="sata25">Disco 2,5"</option><option value="nvme">M.2 NVMe</option><option value="m2sata">M.2 solo SATA</option></select></label>
+<label>Tamaño de pantalla<select id="lcScr"><option value="">No sé</option><option value="11.6">11,6 pulgadas</option><option value="12.5">12,5 pulgadas</option><option value="13.3">13,3 pulgadas</option><option value="14">14 pulgadas</option><option value="15.6">15,6 pulgadas</option><option value="16">16 pulgadas</option><option value="17.3">17,3 pulgadas</option></select></label>
+<label>Cargador original<select id="lcChg"><option value="">No sé</option><option value="30">30 W</option><option value="45">45 W</option><option value="65">65 W</option><option value="90">90 W</option><option value="120">120 W</option><option value="135">135 W</option><option value="150">150 W</option><option value="180">180 W</option><option value="230">230 W</option></select></label>
+</div>
+<p class="note" style="margin:8px 0 0">¿No sabes alguno? Déjalo en "No sé": te diré qué revisar.</p>
+</div>
+<div class="cmp-list" id="lcList"></div><button type="button" class="clr" id="lcClr" hidden>Borrar selección</button>
+</div>
+</div>
+<div id="lcOut"></div>
+</section>
+
+<section id="usado" class="k k-pop">
+<div class="ql">Comprar usado sin que te estafen</div>
+<p class="note" style="margin:0 0 4px">Comprar usado es una de las mejores formas de ahorrar, y funciona muy bien si sigues unos pasos. Si algo no te cuadra, mejor no compres.</p>
+<details class="guia" open><summary>Antes de pagar</summary><ul>
+<li>Revisa al vendedor: calificaciones, antigüedad de la cuenta y comentarios. Desconfía de cuentas nuevas y sin historial.</li>
+<li>Desconfía de los precios demasiado bajos y de que te presionen para pagar rápido.</li>
+<li>Pide fotos reales de la pieza con la etiqueta o el serial a la vista. Pide también una foto con una nota con la fecha de hoy.</li>
+<li>Pide un video de la pieza funcionando, no solo fotos.</li>
+<li>Paga dentro de la plataforma, con su protección de compra. Evita transferencias directas, WhatsApp o enlaces de pago que te manden por fuera.</li>
+<li>Si es posible, encuéntrate en un lugar público y prueba la pieza antes de pagar.</li>
+<li>Pregunta si tiene factura o garantía. Aunque sean solo 30 días, ya ayuda.</li></ul></details>
+<details class="guia"><summary>Cómo revisar cada pieza</summary><ul>
+<li><b>Procesador:</b> que no tenga golpes ni pines doblados, y que el vendedor te muestre su nombre en el sistema (un programa como CPU-Z sirve).</li>
+<li><b>Tarjeta de video:</b> pide una prueba de juego o de estrés de unos minutos y mira la temperatura. Algunas se usaron para minar criptomonedas: no siempre están dañadas, pero pide el historial.</li>
+<li><b>Memoria RAM:</b> pide una prueba de memoria (por ejemplo, el Diagnóstico de memoria de Windows o MemTest).</li>
+<li><b>SSD o disco:</b> pide una captura de su estado de salud con un programa como CrystalDiskInfo, y las horas de uso.</li>
+<li><b>Placa madre:</b> que no tenga condensadores hinchados ni zonas quemadas, y que los pines del socket estén derechos.</li>
+<li><b>Fuente de poder:</b> es mejor comprarla nueva. Si falla, puede dañar otras piezas.</li>
+<li><b>Laptop:</b> pide el estado de la batería, y que la pantalla no tenga píxeles muertos ni golpes. Comprueba que el teclado y todos los puertos funcionen.</li></ul></details>
+<details class="guia"><summary>Señales de alerta</summary><ul>
+<li>El vendedor no quiere mostrar un video ni darte el serial.</li>
+<li>Las fotos parecen sacadas de internet, o son demasiado perfectas y sin detalles reales.</li>
+<li>Te piden dinero por adelantado fuera de la plataforma.</li>
+<li>La historia no cuadra: dice que es nuevo pero está abierto, o cambia de explicación.</li>
+<li>Te dicen que cierres rápido porque hay otros interesados.</li></ul></details>
+<p class="note">Son recomendaciones generales: ayudan a reducir riesgos, pero no garantizan que no haya problemas.</p>
+</section>
+<footer class="foot">
+<p>Última revisión de modelos y reglas: diciembre de 2026. La página no muestra precios: cada enlace te lleva a la tienda, donde ves el precio real.</p>
+<p><button type="button" class="rbtn" id="reportBtn">¿Un enlace falló? Avísanos</button> <span class="note" id="reportMsg"></span></p>
+<textarea id="reportTxt" class="rtxt" readonly hidden rows="8" aria-label="Datos del reporte"></textarea>
+<p class="note">Esto es una herramienta de búsqueda gratuita. No es una tienda y no vende nada.</p>
+</footer>
+</main>
+
+<aside id="pop" class="pop k k-pop" aria-label="Sugerencia sobre compatibilidad">
+<div class="pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div>
+<div><p id="popTxt"><b>¿No sabes si lo que elegiste, o tienes pensado elegir, es compatible con los demás componentes de tu PC?</b> Tranquilo: usa nuestra opción de Compatibilidad para revisar si son compatibles.</p><button type="button" class="go" id="popGo">Ir a Compatibilidad</button></div>
+<button type="button" class="x" id="popX" aria-label="Cerrar sugerencia">×</button>
+</aside>
+<script>
+/* Para activar el botón de reportar enlaces, escribe aquí tu repositorio de GitHub, por ejemplo: "tu-usuario/buscador-pc" */
+var REPO="";
+
+/* ---------- Glosario: palabras técnicas con su explicación ---------- */
+var GLOS=[
+["socket","Es el lugar de la placa madre donde se instala el procesador. Los dos tienen que ser del mismo tipo."],
+["chipset","Es el cerebro de la placa madre: define qué procesadores y funciones admite (por ejemplo B550 o B660)."],
+["BIOS","Programa básico de la placa madre. A veces hay que actualizarlo para que acepte un procesador más nuevo."],
+["DDR3L","Tipo de memoria RAM de laptops antiguas. No se puede mezclar con DDR4 ni DDR5."],
+["DDR4","Tipo de memoria RAM. La placa madre solo acepta un tipo: DDR4 y DDR5 no se pueden mezclar."],
+["DDR5","Tipo de memoria RAM más nuevo. Solo funciona en placas madre hechas para DDR5."],
+["SODIMM","Formato pequeño de memoria RAM que usan las laptops. No entra en un PC de escritorio."],
+["NVMe","Tipo de SSD muy rápido, con forma de tira pequeña, que se instala en una ranura M.2."],
+["M.2","Ranura pequeña de la placa donde se instala un SSD en forma de tira."],
+["SATA","Conexión por cable para discos y SSD. Es más lenta que NVMe, pero funciona en casi todo."],
+["SSD","Unidad que guarda tu sistema y tus archivos. Es mucho más rápida que un disco duro tradicional."],
+["RAM","Memoria de trabajo del computador: guarda lo que estás usando. Más RAM permite tener más programas abiertos a la vez."],
+["gráficos integrados","Chip de video que ya viene dentro del procesador. Permite ver imagen sin una tarjeta de video."],
+["PCIe","Ranura de la placa madre donde se instala la tarjeta de video."],
+["Resizable BAR","Función que permite a la tarjeta de video aprovechar mejor la memoria del sistema. Las Intel Arc la necesitan."],
+["80 Plus","Certificación de eficiencia de una fuente de poder (bronce, plata, oro...)."],
+["vatios","Unidad de potencia. En una fuente de poder indica cuánta energía puede entregar."],
+["voltaje","Cuánta fuerza eléctrica entrega o recibe una pieza. Se mide en voltios (V) y debe ser igual al del original."],
+["Full HD","Resolución de pantalla de 1920×1080 píxeles. Es la más común y recomendada hoy."],
+["IPS","Tipo de pantalla con mejores colores y ángulos de visión."],
+["micro-ATX","Tamaño de placa madre más pequeño que el estándar (ATX). Tiene que caber en tu gabinete."],
+["mini-ITX","Tamaño de placa madre muy pequeño, para gabinetes compactos."],
+["ATX","Tamaño estándar de placa madre y de gabinete."],
+["núcleos","Cada núcleo es como un mini procesador dentro del procesador. Más núcleos permiten hacer más tareas a la vez."],
+["casillero","Servicio que recibe tus compras del exterior en una dirección en otro país y te las envía a casa."],
+["courier","Empresa de mensajería que lleva paquetes internacionales hasta tu puerta."]];
+var GRE=GLOS.map(function(g){return[new RegExp("(?<![\\wÀ-ÿ])"+g[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\wÀ-ÿ])","i"),g[1]]});
+function gloss(root){
+ if(!root)return;var seen={},w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&!n.parentElement.closest("select,option,input,textarea,script,style,.gl,summary,.cbb,.cbp,.pill,.num,.ic,h3,.go,.x,.tn")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),nodes=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(function(n){
+  var rest=n.nodeValue,out=document.createDocumentFragment(),any=false;
+  for(;;){var best=null;
+   GRE.forEach(function(g,i){if(seen[i])return;var m=g[0].exec(rest);if(m&&(!best||m.index<best.m.index))best={i:i,m:m,d:g[1]}});
+   if(!best)break;
+   any=true;seen[best.i]=1;out.appendChild(document.createTextNode(rest.slice(0,best.m.index)));
+   var sp=document.createElement("span");sp.className="gl";sp.tabIndex=0;sp.setAttribute("role","button");sp.setAttribute("data-d",best.d);sp.textContent=best.m[0];out.appendChild(sp);
+   rest=rest.slice(best.m.index+best.m[0].length)}
+  if(any){out.appendChild(document.createTextNode(rest));n.parentNode.replaceChild(out,n)}})}
+
+/* ---------- País según el navegador ---------- */
+function guessCountry(){
+ var l=(navigator.languages&&navigator.languages[0])||navigator.language||"",m=l.match(/[-_]([A-Za-z]{2})$/),c=m?m[1].toLowerCase():"",tz="";
+ try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ var TZ={"America/Bogota":"co","America/Mexico_City":"mx","America/Cancun":"mx","America/Monterrey":"mx","America/Tijuana":"mx","America/Merida":"mx","America/Chihuahua":"mx","America/Santiago":"cl","America/Punta_Arenas":"cl","America/Lima":"pe","America/Sao_Paulo":"br","America/Fortaleza":"br","America/Recife":"br","America/Bahia":"br","America/Manaus":"br","America/Belem":"br","Europe/Madrid":"es","Atlantic/Canary":"es","America/Caracas":"ve","America/Guayaquil":"ec","America/Montevideo":"uy","America/Costa_Rica":"cr","America/Panama":"pa","America/Santo_Domingo":"do","America/La_Paz":"bo","America/Asuncion":"py","America/Guatemala":"gt","America/Tegucigalpa":"hn","America/El_Salvador":"sv","America/Managua":"ni","America/Havana":"cu"};
+ var ok=function(x){return COUNTRIES.some(function(k){return k[1]===x})};
+ if(!ok(c))c=TZ[tz]||(/^America\/(Argentina\/|Buenos_Aires|Cordoba|Mendoza|Jujuy|Catamarca|Rosario)/.test(tz)?"ar":"");
+ return ok(c)?c:""}
+
+/* ---------- Globito de explicación ---------- */
+(function(){
+var tip=document.createElement("div");tip.id="gtip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);var cur=null;
+function show(e){cur=e;tip.textContent=e.getAttribute("data-d");tip.hidden=false;var r=e.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hide(){tip.hidden=true;cur=null}
+function gl(t){return t.closest?t.closest(".gl"):null}
+document.addEventListener("mouseover",function(e){var g=gl(e.target);if(g)show(g);else if(cur)hide()});
+document.addEventListener("focusin",function(e){var g=gl(e.target);if(g)show(g);else hide()});
+document.addEventListener("click",function(e){var g=gl(e.target);if(g){if(cur===g&&!tip.hidden)hide();else show(g)}else hide()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
+window.addEventListener("scroll",hide,{passive:true});
+})();
+
+/* ---------- Modo oscuro ---------- */
+var root=document.documentElement,tb=document.getElementById("theme"),lbl=document.getElementById("themeLbl"),tic=document.getElementById("themeIc");
+var SV='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var MOON=SV+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',SUN=SV+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function setTheme(t){root.setAttribute("data-theme",t);lbl.textContent=t==="dark"?"Modo claro":"Modo oscuro";tic.innerHTML=t==="dark"?SUN:MOON;try{localStorage.setItem("tema",t)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem("tema")}catch(e){}
+setTheme(saved||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+tb.onclick=function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark")};
+
+/* ---------- Dibujos (uno por tipo de componente) ---------- */
+var ICON={
+cpu:'<rect x="22" y="22" width="36" height="36" rx="4"/><rect x="32" y="32" width="16" height="16"/><path d="M30 22V12M40 22V12M50 22V12M30 58v10M40 58v10M50 58v10M22 30H12M22 40H12M22 50H12M58 30h10M58 40h10M58 50h10"/>',
+gpu:'<rect x="6" y="22" width="68" height="34" rx="4"/><circle cx="26" cy="39" r="11"/><circle cx="54" cy="39" r="11"/><path d="M26 33v12M20 39h12M54 33v12M48 39h12M14 56v7h26v-7"/>',
+ram:'<rect x="6" y="26" width="68" height="28" rx="2"/><rect x="12" y="32" width="12" height="14"/><rect x="28" y="32" width="12" height="14"/><rect x="44" y="32" width="12" height="14"/><rect x="60" y="32" width="8" height="14"/><path d="M10 54v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7"/>',
+ssd:'<rect x="6" y="30" width="68" height="20" rx="3"/><rect x="26" y="35" width="14" height="10"/><rect x="46" y="35" width="14" height="10"/><path d="M11 36v8"/><circle cx="68" cy="40" r="2"/>',
+psu:'<rect x="12" y="16" width="56" height="44" rx="4"/><circle cx="40" cy="38" r="14"/><circle cx="40" cy="38" r="3"/><path d="M40 24v11M40 41v11M26 38h11M43 38h11M30 28l8 8M42 40l8 8"/><path d="M30 60q0 10 10 10"/>',
+mb:'<rect x="12" y="10" width="56" height="60" rx="3"/><rect x="24" y="20" width="18" height="18"/><path d="M50 18v22M56 18v22M20 50h40M20 58h40"/>'};
+ICON.lap='<rect x="18" y="18" width="44" height="32" rx="3"/><path d="M8 58h64l-5 8H13zM34 54h12"/>';ICON.rep='<rect x="12" y="26" width="52" height="28" rx="4"/><path d="M64 34h6v12h-6M42 31l-9 11h8l-4 10"/>';ICON.lram=ICON.ram;ICON.lssd=ICON.ssd;
+ICON.cable='<path d="M18 40h12m20 0h12M30 30v20m20-20v20"/><rect x="8" y="32" width="10" height="16" rx="2"/><rect x="62" y="32" width="10" height="16" rx="2"/><path d="M12 32v-5m5 5v-5m48 5v-5m5 5v-5"/>';
+ICON.adapt='<rect x="14" y="22" width="52" height="36" rx="6"/><path d="M24 33h12v14H24zM44 34h12m-12 8h12m-12 8h8M40 14v8m-8-8h16"/>';
+ICON.periph='<rect x="8" y="12" width="46" height="34" rx="3"/><path d="M18 56h26m-13-10v10"/><rect x="58" y="40" width="14" height="25" rx="7"/><path d="M65 46v5"/>';
+ICON.acc='<path d="M14 28h52v36H14zM22 28l5-12h26l5 12"/><path d="M27 42h10m6 0h10M27 51h26"/>';
+function icon(k){return '<svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+/* ---------- Datos: [nombre, búsqueda, descripción] ---------- */
+var CHIPS=["Procesador Intel","Procesador AMD","Tarjeta gráfica Nvidia","Tarjeta gráfica AMD","Fuente de poder 600W","RAM 16GB","SSD 500GB","Placa madre AMD"];
+var STORES=[{id:"ml",name:"Mercado Libre"},{id:"alk",name:"Alkosto"},{id:"ktr",name:"Ktronix"},{id:"fal",name:"Falabella"},{id:"exi",name:"Éxito"},{id:"cg",name:"Compra Gamer"},{id:"tb",name:"Terabyte Shop"},{id:"pcc",name:"PcComponentes"},
+{id:"goo",name:"Google Shopping"},{id:"ebay",name:"eBay"},{id:"amz",name:"Amazon"},{id:"newegg",name:"Newegg"},{id:"ali",name:"AliExpress"}];
+var INTL=["goo","ebay","amz","newegg","ali"];
+/* [país, código de Google, dirección de Mercado Libre (vacía si no hay), tiendas propias del país] */
+var COUNTRIES=[
+["Argentina","ar","listado.mercadolibre.com.ar",["cg"]],["Bolivia","bo","",[]],["Brasil","br","lista.mercadolivre.com.br",["tb"]],["Chile","cl","listado.mercadolibre.cl",[]],
+["Colombia","co","listado.mercadolibre.com.co",["alk","ktr","fal","exi"]],["Costa Rica","cr","listado.mercadolibre.co.cr",[]],["Cuba","cu","",[]],["Ecuador","ec","listado.mercadolibre.com.ec",[]],
+["El Salvador","sv","",[]],["España","es","",["pcc"]],["Guatemala","gt","",[]],["Honduras","hn","",[]],["México","mx","listado.mercadolibre.com.mx",[]],["Nicaragua","ni","",[]],
+["Panamá","pa","listado.mercadolibre.com.pa",[]],["Paraguay","py","",[]],["Perú","pe","listado.mercadolibre.com.pe",[]],["República Dominicana","do","listado.mercadolibre.com.do",[]],
+["Uruguay","uy","listado.mercadolibre.com.uy",[]],["Venezuela","ve","listado.mercadolibre.com.ve",[]]];
+var cc=COUNTRIES[4],ON={ml:true,ebay:true,amz:true};
+
+var CPU={
+intel:[["Intel Core i3-12100F","intel i3 12100f","4 núcleos y 8 hilos, socket LGA1700. Económico y suficiente para empezar. No trae gráficos integrados."],["Intel Core i5-10400F","intel i5 10400f","6 núcleos y 12 hilos, socket LGA1200. Barato usado. No trae gráficos integrados."],["Intel Core i5-12400F","intel i5 12400f","6 núcleos y 12 hilos, socket LGA1700. Gran relación precio/rendimiento. Sin gráficos integrados."],["Intel Core i5-13400F","intel i5 13400f","10 núcleos y 16 hilos, socket LGA1700. Más potente para multitarea. Sin gráficos integrados."],["Intel Core i7-12700","intel i7 12700","12 núcleos y 20 hilos, socket LGA1700. Gama alta para edición y multitarea. Con gráficos integrados."]],
+amd:[["AMD Ryzen 5 3600","amd ryzen 5 3600","6 núcleos y 12 hilos, socket AM4. Muy barato usado y todavía capaz. Sin gráficos integrados."],["AMD Ryzen 5 5500","amd ryzen 5 5500","6 núcleos y 12 hilos, socket AM4. Económico y eficiente. Sin gráficos integrados."],["AMD Ryzen 5 5600","amd ryzen 5 5600","6 núcleos y 12 hilos, socket AM4. Excelente relación precio/rendimiento. Sin gráficos integrados."],["AMD Ryzen 5 5600G","amd ryzen 5 5600g","6 núcleos y 12 hilos, socket AM4. Trae gráficos integrados: sirve sin tarjeta de video."],["AMD Ryzen 7 5700X","amd ryzen 7 5700x","8 núcleos y 16 hilos, socket AM4. Gama alta accesible. Sin gráficos integrados."]]};
+var GPU={
+nvidia:[["NVIDIA GTX 1650","nvidia gtx 1650","4 GB de memoria. Entrada, para juegos ligeros y esports."],["NVIDIA GTX 1660 Super","nvidia gtx 1660 super","6 GB de memoria. Buena gama media de generación anterior."],["NVIDIA RTX 2060","nvidia rtx 2060","6 GB de memoria. Trae ray tracing y suele estar barata usada."],["NVIDIA RTX 3060 12GB","nvidia rtx 3060","12 GB de memoria. Muy equilibrada para juegos en 1080p y edición."],["NVIDIA RTX 4060","nvidia rtx 4060","8 GB de memoria. Más nueva y eficiente, con DLSS 3."]],
+amd:[["AMD RX 580 8GB","amd rx 580","8 GB de memoria. Muy barata usada, para juegos básicos."],["AMD RX 5700 XT","amd rx 5700 xt","8 GB de memoria. Buen rendimiento de generación anterior."],["AMD RX 6600","amd rx 6600","8 GB de memoria. Excelente relación precio/rendimiento en 1080p."],["AMD RX 6650 XT","amd rx 6650 xt","8 GB de memoria. Un poco más potente que la RX 6600."],["AMD RX 7600","amd rx 7600","8 GB de memoria. Más nueva, buena para 1080p."]],
+intel:[["Intel Arc A380","intel arc a380","6 GB de memoria. Entrada, muy buena para video."],["Intel Arc A580","intel arc a580","8 GB de memoria. Gama media económica."],["Intel Arc A750","intel arc a750","8 GB de memoria. Buen rendimiento por su precio."]]};
+var MB={
+amd:[["Placa madre A520 (AM4)","amd a520","Básica, socket AM4. Compatible con Ryzen 3000 y 5000."],["Placa madre B450 (AM4)","amd b450","Socket AM4. Muy común usada, buena para un Ryzen 5 5600."],["Placa madre B550 (AM4)","amd b550","Socket AM4. La mejor opción de esta plataforma, admite SSD más rápidos."]],
+intel:[["Placa madre H610 (LGA1700)","intel h610","Básica, socket LGA1700. Para i3 e i5 de 12.ª generación."],["Placa madre B660 (LGA1700)","intel b660","Socket LGA1700. Equilibrada para un i5-12400F."],["Placa madre B760 (LGA1700)","intel b760","Socket LGA1700. Más nueva, compatible con 12.ª y 13.ª generación."]]};
+
+/* ---------- Ayuda en palabras simples ---------- */
+function M(n,u,c){return{n:n,u:u,c:c}}
+function G(n,u,w,x){return M(n,u,"Se instala en la ranura PCIe x16 de la placa madre. Fuente de poder recomendada: unos "+w+" W (aprox.; revisa la ficha de la tarjeta)."+(x||""))}
+var L17="Placa madre LGA1700 (B660 o B760). ",AM4="Placa madre AM4 (A520, B450 o B550) y RAM DDR4. ",NOG="Necesita tarjeta de video aparte, porque no trae gráficos integrados.",BIOS=" Con B450 puede hacer falta actualizar la BIOS.";
+var META={
+"intel i3 12100f":M("Básico","Oficina, estudio y juegos ligeros",L17+NOG),
+"intel i5 10400f":M("Básico","Oficina, estudio y juegos ligeros","Placa madre LGA1200 (por ejemplo H510 o B560). "+NOG),
+"intel i5 12400f":M("Medio","Juegos en 1080p, estudio y varias tareas a la vez",L17+NOG),
+"intel i5 13400f":M("Medio","Juegos, varias tareas a la vez y edición ligera",L17.replace("B660 o B760","B760, o B660 con la BIOS actualizada")+NOG),
+"intel i7 12700":M("Alto","Edición de video, streaming y trabajo pesado",L17+"Trae gráficos integrados, así que puede funcionar sin tarjeta de video."),
+"amd ryzen 5 3600":M("Básico","Oficina, estudio y juegos ligeros",AM4+NOG),
+"amd ryzen 5 5500":M("Medio","Juegos en 1080p y estudio",AM4+NOG+BIOS),
+"amd ryzen 5 5600":M("Medio","Juegos en 1080p, estudio y varias tareas a la vez",AM4+NOG+BIOS),
+"amd ryzen 5 5600g":M("Medio","Oficina, estudio y juegos ligeros sin tarjeta de video",AM4+"Trae gráficos integrados: puede funcionar sin tarjeta de video."+BIOS),
+"amd ryzen 7 5700x":M("Alto","Edición de video, streaming y trabajo pesado",AM4+NOG+BIOS),
+"nvidia gtx 1650":G("Básico","Juegos ligeros en 1080p, video y oficina",300),
+"nvidia gtx 1660 super":G("Medio","Juegos en 1080p con ajustes medios",450),
+"nvidia rtx 2060":G("Medio","Juegos en 1080p",500),
+"nvidia rtx 3060":G("Medio","Juegos en 1080p y 1440p, y edición de video",550),
+"nvidia rtx 4060":G("Medio","Juegos en 1080p con tecnologías modernas y poco consumo",450),
+"amd rx 580":G("Básico","Juegos ligeros en 1080p",500),
+"amd rx 5700 xt":G("Medio","Juegos en 1080p y 1440p",600),
+"amd rx 6600":G("Medio","Juegos en 1080p",450),
+"amd rx 6650 xt":G("Medio","Juegos en 1080p con buenos ajustes",500),
+"amd rx 7600":G("Medio","Juegos en 1080p con tecnologías modernas",550),
+"intel arc a380":G("Básico","Oficina, video y juegos ligeros",450," Rinde mejor con una placa y un procesador relativamente recientes."),
+"intel arc a580":G("Medio","Juegos en 1080p",600," Rinde mejor con una placa y un procesador relativamente recientes."),
+"intel arc a750":G("Medio","Juegos en 1080p",600," Rinde mejor con una placa y un procesador relativamente recientes."),
+"amd a520":M("Básica","Una PC sencilla con Ryzen","Procesadores Ryzen 3000 y 5000 y RAM DDR4. La más sencilla: menos conexiones y mejoras."),
+"amd b450":M("Equilibrada","Una PC de uso general con Ryzen","Procesadores Ryzen 3000 y 5000 y RAM DDR4."+BIOS),
+"amd b550":M("Completa","Una PC con Ryzen que quieras ampliar","Procesadores Ryzen 3000 y 5000 y RAM DDR4. La más completa de las tres."),
+"intel h610":M("Básica","Una PC sencilla con Intel","Procesadores Intel de 12.ª y 13.ª generación (socket LGA1700). Revisa si es DDR4 o DDR5: depende del modelo exacto. Con los de 13.ª puede hacer falta actualizar la BIOS."),
+"intel b660":M("Equilibrada","Una PC de uso general con Intel","Procesadores Intel de 12.ª y 13.ª generación (socket LGA1700). Revisa si es DDR4 o DDR5: depende del modelo exacto."),
+"intel b760":M("Completa","Una PC con Intel que quieras ampliar","Procesadores Intel de 12.ª y 13.ª generación (socket LGA1700). Revisa si es DDR4 o DDR5: depende del modelo exacto.")};
+function dyn(r,it){
+if(r.kind==="psu"){var W=r.W;return M(W<=500?"Básico":(W<=650?"Medio":"Alto"),W<=500?"Un PC básico, con gráficos integrados o una tarjeta de video de entrada":(W<=600?"Un PC de gama media, con una tarjeta como RTX 3060 o RX 6600":(W<=650?"Un PC de gama media-alta":"Un PC de gama alta o para ampliar después")),"Debe alcanzar para tu tarjeta de video (mira los vatios que recomienda) y traer los cables que ella pida.")}
+if(r.kind==="ram"){var s=r.s,d5=/ddr5/.test(it[1]);return M(s<=8?"Básico":(s<=16?"Medio":"Alto"),s<=8?"Oficina, estudio y navegar":(s<=16?"Juegos y uso general":"Edición de video y trabajo pesado"),d5?"Solo funciona en placas madre DDR5. No se puede usar en una DDR4.":"Placa madre que use DDR4 (revisa su ficha). No se puede usar en una DDR5.")}
+if(r.kind==="ssd"){var g=r.gb;return M(g<=256?"Básico":(g<=500?"Medio":"Alto"),g<=256?"El sistema y pocos programas":(g<=500?"El sistema, tus programas y algunos juegos":"Muchos juegos y archivos"),/sata/.test(it[1])?"Funciona en casi cualquier placa madre con un cable SATA.":"Necesita una ranura M.2 en la placa madre: revisa que la tuya la tenga.")}
+return null}
+var GUIA={
+lap:{t:"Qué mirar al elegir una laptop",tip:"Para estudiar y trabajar, busca mínimo 8 GB de RAM (mejor 16) y un SSD. Es lo que más se nota en el día a día.",l:["Procesador: Intel Core i3, i5 o i7, o AMD Ryzen 3, 5 o 7. Igual que en un PC de escritorio: más número, más potencia. Las letras finales indican el consumo: U ahorra batería y H es más potente.","RAM: 8 GB es lo mínimo hoy y 16 GB es lo recomendado. En muchas laptops delgadas la RAM viene soldada y no se puede ampliar.","Almacenamiento: busca SSD, no disco duro. 256 GB alcanza para empezar y 512 GB es más cómodo.","Pantalla: 14 pulgadas es más fácil de llevar y 15,6 es más cómoda. Busca resolución Full HD (1920×1080).","Gráficos: casi todas traen gráficos integrados. Para jugar o editar video, busca una con tarjeta de video dedicada (RTX o RX).","Batería: las gaming duran poco lejos del cargador; las ligeras duran más."]},
+lram:{t:"Cómo elegir la RAM de una laptop",tip:"Antes de comprar, revisa qué tipo usa tu laptop y cuántas ranuras tiene.",l:["Se llama SODIMM: es más pequeña que la RAM de un PC de escritorio y no son intercambiables.","DDR3L, DDR4 o DDR5 depende de la edad de tu laptop. No se pueden mezclar: mira la etiqueta o la ficha técnica.","Muchas laptops delgadas tienen la RAM soldada: en ese caso no se puede ampliar.","Dos módulos iguales rinden más que uno solo."]},
+lssd:{t:"Cómo elegir el SSD de una laptop",tip:"Cambiar el disco duro por un SSD es la mejora que más se nota en una laptop vieja.",l:["Hay tres formas: M.2 NVMe (el más rápido), M.2 SATA y 2,5 pulgadas SATA. Mira cuál admite tu laptop antes de comprar.","Las laptops de hace más de ocho años suelen usar 2,5 pulgadas SATA.","Un SSD NVMe puede no funcionar en una ranura M.2 que solo admite SATA: revisa el manual.","Guarda un respaldo antes de cambiar el disco."]},
+rep:{t:"Cómo comprar repuestos de laptop",tip:"Lo más seguro es buscar por el modelo exacto de tu laptop, que casi siempre está en una etiqueta debajo.",l:["Cada laptop usa piezas distintas, incluso dentro de la misma marca. Por eso necesitas el modelo exacto.","El modelo suele estar en la etiqueta de abajo o, en Windows, en Configuración > Sistema > Acerca de.","Los repuestos compatibles cuestan menos que los originales, pero la calidad varía: revisa la reputación del vendedor.","Antes de cambiar una batería o una pantalla, apaga y desconecta la laptop."]},
+cpu:{t:"Cómo leer el nombre de un procesador",tip:"Para empezar, un procesador de gama media (i5 o Ryzen 5) es lo más recomendado: pasar a gama alta rara vez vale la pena al comienzo.",l:["Intel Core i3, i5 o i7: i3 es básico, i5 es medio e i7 es alto. En AMD Ryzen funciona igual con 3, 5 y 7.","El número que sigue (por ejemplo 12400): las primeras cifras son la generación (12.ª). Más alto significa más nuevo.","Letra F al final (Intel): no trae gráficos integrados, así que necesitas tarjeta de video aparte.","Letra G al final (AMD): sí trae gráficos integrados y puede funcionar sin tarjeta de video. La X indica un modelo un poco más rápido.","Lo más importante: el procesador tiene que coincidir con el socket de la placa madre. Intel y AMD no son intercambiables."]},
+gpu:{t:"Cómo leer el nombre de una tarjeta de video",tip:"Si tu procesador trae gráficos integrados, puedes empezar sin tarjeta de video y comprarla después.",l:["Nvidia: RTX es la línea más nueva y GTX la anterior. En el número, las últimas cifras indican la gama: 50 es básica, 60 es media y 70, 80 o 90 son altas.","AMD (RX) e Intel (Arc) funcionan parecido: a mayor número, más potencia dentro de la misma generación.","Super, Ti y XT significan una versión un poco más potente del mismo modelo.","Más memoria (GB) ayuda en juegos nuevos, pero no lo es todo: compara también el modelo.","Revisa los vatios de fuente que recomienda la tarjeta: es lo que más suele fallar al armar un PC."]},
+mb:{t:"Cómo leer una placa madre",tip:"Elige la placa junto con el procesador: tienen que ser de la misma plataforma (AM4 con Ryzen 3000 o 5000, LGA1700 con Intel de 12.ª o 13.ª).",l:["La letra y el número (A520, B550, B660) se llaman chipset: definen qué procesadores y funciones admite.","A o H son básicas, B son equilibradas y Z o X son las más completas y caras.","AM4 (AMD) y LGA1700 (Intel) son el socket, el lugar donde va el procesador. Debe coincidir.","La placa solo acepta un tipo de RAM, DDR4 o DDR5, y no se pueden mezclar.","Revisa el tamaño (ATX, micro-ATX o mini-ITX): tiene que caber en tu caja."]},
+psu:{t:"Cómo elegir una fuente de poder",tip:"Calcula desde tu tarjeta de video: con una de gama media, 550 a 650 W suele alcanzar. Si no tendrás tarjeta de video, 500 W bastan.",l:["Los vatios (W) indican cuánta energía puede entregar. Suma lo que consumen tus piezas: la tarjeta de video es la que más pide.","80 Plus es una certificación de eficiencia (bronce, plata, oro). Bronce es suficiente para empezar.","Una fuente muy barata o sin marca es el peor lugar para ahorrar: si falla, puede dañar otras piezas.","Mira que traiga los cables que pide tu tarjeta de video."]},
+ram:{t:"Cómo elegir la memoria RAM",tip:"16 GB en dos módulos iguales es la mejor opción para empezar.",l:["DDR4 o DDR5 tiene que coincidir con tu placa madre. No se pueden mezclar.","GB: 8 es lo mínimo, 16 es lo recomendado hoy y 32 es para edición o trabajo pesado.","Dos módulos iguales (por ejemplo 2 de 8 GB) rinden más que uno solo de 16 GB.","Los MHz son la velocidad. Más es mejor, pero la diferencia se nota poco."]},
+ssd:{t:"Cómo elegir un SSD",tip:"Un SSD de 500 GB es un buen punto de partida. Para reparar un PC viejo, uno SATA suele ser más fácil de instalar.",l:["Un SSD guarda tu sistema y tus archivos, y es mucho más rápido que un disco duro tradicional.","NVMe (M.2) es el más rápido y va directo a la placa madre. SATA es más lento y económico, y usa cable.","Tamaño: 256 GB para el sistema, 500 GB para uso general y 1 TB para juegos y muchos archivos.","Guarda siempre un respaldo de lo importante."]}};
+GUIA.acc={t:"Qué revisar en accesorios",tip:"Comprueba el conector de ambos equipos y las especificaciones del modelo exacto antes de comprar.",l:["Mira los puertos de tu PC o laptop y del accesorio: el mismo nombre no siempre significa que sean compatibles.","Para video, revisa la resolución y la frecuencia de la pantalla; para adaptadores USB-C, confirma qué funciones admite ese puerto.","Revisa el largo del cable, la dirección del adaptador y si necesita alimentación extra."]};
+
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function brandOf(n){if(/nvidia|geforce|rtx|gtx/.test(n))return"nvidia";if(/amd|ryzen|radeon/.test(n))return"amd";if(/intel/.test(n))return"intel";return null}
+
+/* Devuelve {kind, titulo, items} o null si no es una categoría */
+function interpret(text){
+var n=norm(text),b=brandOf(n),w=n.match(/(\d{3,4})\s*w\b/),g=n.match(/(\d+)\s*(gb|tb)/);
+if(/\bfuente|\bpsu\b/.test(n)){var W=w?+w[1]:600;
+ var d="Entrega "+W+" vatios al PC. La certificación 80 Plus indica eficiencia: una fuente de calidad protege el resto de los componentes.";
+ return{kind:"psu",W:W,titulo:"Fuentes de poder de "+W+"W",items:[["Corsair CV"+W,"corsair "+W+"w",d],["EVGA "+W+" 80 Plus","evga "+W+"w",d],["Cooler Master MWE "+W,"cooler master "+W+"w",d],["Thermaltake Smart "+W+"W","thermaltake "+W+"w",d],["XPG Pylon "+W+"W","xpg "+W+"w",d]]}}
+if(/tarjeta|grafica|\bgpu\b|video/.test(n)&&!/procesador/.test(n)){var x=b&&GPU[b]?b:null;
+ return{kind:"gpu",titulo:"Tarjetas gráficas "+(x?{nvidia:"Nvidia",amd:"AMD",intel:"Intel"}[x]:"(todas las marcas)"),items:x?GPU[x]:[].concat(GPU.nvidia,GPU.amd)}}
+if(/procesador|\bcpu\b/.test(n)){var c=b==="intel"||b==="amd"?b:null;
+ return{kind:"cpu",titulo:"Procesadores "+(c?{intel:"Intel",amd:"AMD"}[c]:"Intel y AMD"),items:c?CPU[c]:[].concat(CPU.intel,CPU.amd)}}
+if(/\bram\b|memoria/.test(n)){var s=g?+g[1]:16;
+ return{kind:"ram",s:s,titulo:"Memoria RAM de "+s+"GB",items:[["RAM DDR4 "+s+"GB 3200 MHz","ddr4 "+s+"gb","Memoria de trabajo del PC. DDR4 es el estándar para Ryzen 5000 e Intel de 12.ª generación."],["RAM DDR5 "+s+"GB","ddr5 "+s+"gb","Más rápida, pero solo funciona en placas madre DDR5."],["Corsair Vengeance "+s+"GB","corsair ddr4 "+s+"gb","DDR4 de marca reconocida y fácil de conseguir."],["Kingston Fury "+s+"GB","kingston ddr4 "+s+"gb","DDR4 de marca reconocida."],["TeamGroup T-Force "+s+"GB","teamgroup ddr4 "+s+"gb","DDR4 que suele ser más económica."]]}}
+if(/ssd|disco|almacenamiento|nvme/.test(n)){var gb=g?(g[2]==="tb"?g[1]*1000:+g[1]):500,z=g?g[1]+g[2].toUpperCase():"500GB";
+ var nv="Guarda tu sistema y programas. Los NVMe se conectan directo a la placa madre y son mucho más rápidos que un disco duro.";
+ return{kind:"ssd",gb:gb,titulo:"SSD de "+z,items:[["Kingston NV2 "+z+" NVMe","kingston nvme "+z,nv],["WD Blue SN580 "+z,"wd nvme "+z,nv],["Crucial P3 "+z+" NVMe","crucial nvme "+z,nv],["Samsung 970 Evo Plus "+z,"samsung nvme "+z,"NVMe muy rápido y de marca premium; suele costar un poco más."],["Kingston A400 "+z+" (SATA)","kingston sata "+z,"SSD SATA: el más económico y compatible, pero menos rápido que un NVMe."]]}}
+if(/placa|motherboard|\bboard\b|madre/.test(n)){var m=b==="intel"||b==="amd"?b:null;
+ return{kind:"mb",titulo:"Placas madre "+(m?{intel:"Intel",amd:"AMD"}[m]:"Intel y AMD"),items:m?MB[m]:[].concat(MB.amd,MB.intel)}}
+return null}
+
+/* ---------- Enlaces ---------- */
+function slug(t){return t.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+var TPL={
+alk:"https://www.alkosto.com/search?text={e}",
+ktr:"https://www.ktronix.com/search?text={e}",
+fal:"https://www.falabella.com.co/falabella-co/search?Ntt={e}",
+exi:"https://www.exito.com/s?q={e}",
+amz:"https://www.amazon.com/s?k={e}&s=price-asc-rank",
+newegg:"https://www.newegg.com/p/pl?d={e}&Order=1",
+ali:"https://www.aliexpress.com/wholesale?SearchText={e}&SortType=price_asc",
+cg:"https://compragamer.com/?criterio={e}",
+tb:"https://www.terabyteshop.com.br/busca?str={e}",
+pcc:"https://www.pccomponentes.com/buscar/?query={e}"};
+function url(id,q,est){
+var e=encodeURIComponent(q);
+if(id==="ml"){var c=est==="used"?"_ITEM*CONDITION_2230581":(est==="new"?"_ITEM*CONDITION_2230284":"");
+ return "https://"+cc[2]+"/"+slug(q)+c+"_OrderId_PRICE_NoIndex_True"}
+if(id==="ebay"){var f=est==="used"?"&LH_ItemCondition=3000":(est==="new"?"&LH_ItemCondition=1000":"");
+ return "https://www.ebay.com/sch/i.html?_nkw="+e+"&_sop=15"+f}
+if(id==="goo")return "https://www.google.com/search?tbm=shop&gl="+cc[1]+"&hl="+(cc[1]==="br"?"pt":"es")+"&q="+e+"&tbs=p_ord:p";
+return TPL[id].replace("{e}",e)}
+var TYPE={lap:{es:"laptop",en:"laptop",pt:"notebook"},lram:{es:"memoria ram para laptop",en:"laptop ram",pt:"memória ram notebook"},lssd:{es:"ssd",en:"ssd",pt:"ssd"},rep:{es:"",en:"",pt:""},cpu:{es:"procesador",en:"processor",pt:"processador"},gpu:{es:"tarjeta de video",en:"graphics card",pt:"placa de vídeo"},mb:{es:"placa madre",en:"motherboard",pt:"placa mãe"},psu:{es:"fuente de poder",en:"power supply",pt:"fonte"},ram:{es:"memoria ram",en:"ram",pt:"memória ram"},ssd:{es:"ssd",en:"ssd",pt:"ssd"}};
+TYPE.acc={es:"accesorio para PC",en:"PC accessory",pt:"acessório para PC"};
+function lang(id){if(id==="ebay"||id==="amz"||id==="newegg"||id==="ali")return"en";if(id==="tb"||((id==="ml"||id==="goo")&&cc[1]==="br"))return"pt";return"es"}
+function nm(s){return s.id==="ml"&&cc[1]==="br"?"Mercado Livre":s.name}
+function lq(kind,q,id){var lg=lang(id),prefix=TYPE[kind][lg];if(kind==="acc")prefix=(MODE==="lap"?{es:"accesorio para laptop",en:"laptop accessory",pt:"acessório para notebook"}:{es:"accesorio para PC",en:"PC accessory",pt:"acessório para PC"})[lg];var t=typeof q==="object"?q[lg]:prefix+" "+q;if(cc[1]==="es"&&lg==="es")t=t.replace(/laptop/g,"portátil");return t}
+function links(q,sel,est,kind){
+var d=document.createElement("div");d.className="lk";
+sel.forEach(function(s){var a=document.createElement("a");a.href=url(s.id,lq(kind,q,s.id),est);a.target="_blank";a.rel="noopener";a.textContent=nm(s);d.appendChild(a)});
+return d}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+
+/* ---------- Interfaz ---------- */
+var out=document.getElementById("out"),cur=-1;
+var TILES_PC=[
+{k:"cpu",t:"Procesador",d:"Es el cerebro del computador. Ejecuta las instrucciones de todos los programas, desde abrir el navegador hasta correr un juego. Mientras más núcleos y más velocidad tiene, más tareas puede hacer al mismo tiempo. Elige la marca según tu placa madre, porque cada una usa un socket distinto.",q:"Procesador {v}",o:["Intel","AMD"],v:"Intel"},
+{k:"gpu",t:"Tarjeta gráfica",d:"Se encarga de crear las imágenes que ves en la pantalla. Es la pieza más importante para jugar, editar video y diseñar en 3D. Mientras más memoria y potencia tiene, más fluidos se ven los gráficos. Algunos procesadores traen gráficos integrados y pueden funcionar sin ella.",q:"Tarjeta gráfica {v}",o:["Nvidia","AMD","Intel"],v:"Nvidia"},
+{k:"mb",t:"Placa madre",d:"Es la pieza donde se conectan todas las demás: procesador, memoria, disco y tarjeta gráfica. Define qué componentes puedes usar, porque su socket debe coincidir con el del procesador. También decide cuántas ranuras y conexiones tendrás para ampliar tu PC después.",q:"Placa madre {v}",o:["Intel","AMD"],v:"Intel"},
+{k:"psu",t:"Fuente de poder",d:"Toma la electricidad de la pared y la reparte a cada pieza del PC. Los vatios indican cuánta energía puede entregar y debe cubrir lo que consumen tus componentes, sobre todo la tarjeta gráfica. Una fuente mala puede dañar el equipo, así que no conviene ahorrar de más aquí.",q:"Fuente de poder {v}",o:["500W","550W","600W","650W","750W"],v:"600W"},
+{k:"ram",t:"Memoria RAM",d:"Es la memoria de trabajo del computador: guarda por un momento lo que estás usando para que todo responda rápido. Mientras más tengas, más programas puedes tener abiertos a la vez sin que se ponga lento. Se borra al apagar el PC y debe ser del tipo que admita tu placa madre, DDR4 o DDR5.",q:"RAM {v}",o:["8GB","16GB","32GB"],v:"16GB"},
+{k:"ssd",t:"SSD",d:"Es donde se guardan de forma permanente el sistema, los programas y tus archivos. Es mucho más rápido que un disco duro tradicional, por eso el PC enciende y abre programas en segundos. Elige el tamaño según cuánto necesites guardar. Los NVMe son los más veloces.",q:"SSD {v}",o:["256GB","500GB","1TB"],v:"500GB"},
+{k:"cable",acc:"cable",t:"Cables",d:"Elige un cable para conectar video, red o almacenamiento. Revisa los puertos de ambos lados y el largo que necesitas.",o:["HDMI","DisplayPort","Ethernet","USB/USB-C","SATA interno"],v:"HDMI"},
+{k:"adapt",acc:"adapt",t:"Adaptadores",d:"Convierte conexiones o añade puertos. Elige el tipo exacto y confirma que tu equipo admita esa función, sobre todo para sacar video por USB-C.",o:["USB-C a HDMI","Hub USB","Wi-Fi USB","Bluetooth USB","HDMI a VGA"],v:"USB-C a HDMI"},
+{k:"periph",acc:"periph",t:"Periféricos",d:"Busca monitor, teclado, mouse, audio o cámara. Comprueba los puertos, la resolución y la distribución del teclado.",o:["Monitor externo","Teclado y mouse","Audífonos o parlantes","Webcam"],v:"Monitor externo"}];
+/* ---------- Laptops ---------- */
+var LAP={
+"Estudio y oficina":[
+["Laptop básica (Intel Core i3)","intel core i3 8gb ssd 256gb","Intel Core i3, 8 GB de RAM y SSD de 256 GB. Lo justo para clases virtuales, Office y navegar. Es la opción más económica.",M("Básico","Clases virtuales, oficina y navegar","Que traiga SSD (no disco duro) y mínimo 8 GB de RAM: con menos se pone lenta.")],
+["Laptop equilibrada Intel (Core i5)","intel core i5 16gb ssd 512gb","Intel Core i5, 16 GB de RAM y SSD de 512 GB. Aguanta varios años de estudio o trabajo sin quedarse corta.",M("Medio","Estudio, trabajo y muchas pestañas abiertas","Revisa si la RAM se puede ampliar o viene soldada, y que la pantalla sea Full HD.")],
+["Laptop equilibrada AMD (Ryzen 5)","amd ryzen 5 16gb ssd 512gb","AMD Ryzen 5, 16 GB de RAM y SSD de 512 GB. Rinde parecido al Core i5 y suele traer mejores gráficos integrados.",M("Medio","Estudio, trabajo y muchas pestañas abiertas","Revisa si la RAM se puede ampliar o viene soldada, y que la pantalla sea Full HD.")],
+["Laptop ligera para llevar a todos lados","ultrabook intel core i5 16gb ssd 512gb","Delgada y liviana, con buena batería. Ideal si la cargas todos los días en la mochila.",M("Alto","Estudiar o trabajar fuera de casa","Suelen traer la RAM soldada: elige desde el principio los 16 GB que necesitas.")]],
+"Juegos":[
+["Laptop gaming con RTX 3050","gaming rtx 3050 16gb ssd 512gb","Tarjeta de video RTX 3050 dedicada, 16 GB de RAM y SSD. Para empezar a jugar en 1080p con ajustes medios.",M("Básico","Juegos livianos y medianos en 1080p","Revisa que traiga 16 GB de RAM. Las gaming pesan más y su batería dura poco lejos del cargador.")],
+["Laptop gaming con RTX 4050","gaming rtx 4050 16gb ssd 512gb","Tarjeta de video RTX 4050, 16 GB de RAM y SSD. Más fluida que la 3050 y con mejores tecnologías.",M("Medio","Juegos en 1080p con buenos ajustes","Mira que tenga buena ventilación: una laptop que se calienta mucho baja el rendimiento.")],
+["Laptop gaming con RTX 4060","gaming rtx 4060 16gb ssd 512gb","Tarjeta de video RTX 4060, 16 GB de RAM y SSD. Para juegos exigentes y también edición de video.",M("Medio","Juegos exigentes y edición de video","Revisa el tamaño del cargador: estas laptops usan cargadores grandes y pesados.")],
+["Laptop gaming con RTX 4070","gaming rtx 4070 32gb ssd 1tb","Tarjeta de video RTX 4070, 32 GB de RAM y SSD de 1 TB. Para jugar en alta calidad y trabajo pesado.",M("Alto","Juegos en alta calidad y trabajo pesado","Es la más cara de la lista: compárala con una de gama media antes de decidir.")]],
+"Diseño y edición":[
+["Laptop para diseño (Ryzen 7)","amd ryzen 7 16gb ssd 512gb","AMD Ryzen 7, 16 GB de RAM y SSD de 512 GB. Para diseño gráfico, edición de fotos y programación.",M("Medio","Diseño, fotos, programación y varias apps a la vez","Busca pantalla con buen color (IPS) y 16 GB de RAM o más.")],
+["Laptop para edición de video (Core i7)","intel core i7 32gb ssd 1tb","Intel Core i7, 32 GB de RAM y SSD de 1 TB. Para editar video, animar o trabajar en 3D.",M("Alto","Edición de video, 3D y trabajo pesado","Necesita buena ventilación. Para video conviene que además traiga tarjeta de video dedicada.")],
+["Laptop para edición con tarjeta de video","intel core i7 rtx 4050 16gb ssd 512gb","Core i7 con tarjeta de video RTX 4050, 16 GB de RAM y SSD. Acelera la edición de video y el render.",M("Alto","Edición de video y render con ayuda de la tarjeta de video","Estas laptops gastan más batería: úsalas conectadas cuando trabajes pesado.")]]};
+var REP={"Batería":["bateria laptop","laptop battery","bateria notebook","Debe ser para el modelo exacto de tu laptop. Mira el modelo en la etiqueta de abajo."],
+"Cargador":["cargador laptop","laptop charger","carregador notebook","Debe tener el mismo voltaje (V) que el original, vatios iguales o mayores, y el mismo tipo de conector."],
+"Pantalla":["pantalla laptop","laptop screen replacement","tela notebook","Tamaño, resolución y conector deben coincidir. Es la pieza más difícil de acertar: pregunta al vendedor si es para tu modelo."],
+"Teclado":["teclado laptop","laptop keyboard","teclado notebook","Debe ser para tu modelo y tener la misma distribución (español o inglés) que quieres."]};
+function interpretLap(T){
+var v=T.v;
+if(T.k==="lap")return{kind:"lap",titulo:"Laptops para "+v.toLowerCase(),sub:": configuraciones recomendadas",mix:"Ten en cuenta: ",items:LAP[v],extra:v==="Juegos"?"Las laptops gaming más nuevas (serie RTX 50) rinden parecido o mejor que las de esta lista. Si encuentras una en oferta, también sirve.":""};
+if(T.k==="lram"){var g=parseInt(v,10),n=g<=8?"Básico":(g<=16?"Medio":"Alto"),u=g<=8?"Oficina, estudio y navegar":(g<=16?"Estudio, trabajo y juegos ligeros":"Edición y varias aplicaciones pesadas"),q=v.toLowerCase();
+ return{kind:"lram",titulo:"Memoria RAM de "+v+" para laptop",mix:"Ten en cuenta: ",items:[
+ ["RAM DDR4 SODIMM "+v,"ddr4 sodimm "+q,"Formato pequeño (SODIMM) para laptops. DDR4 es el tipo de la mayoría de laptops de los últimos años.",M(n,u,"Sirve en laptops de más o menos 2016 a 2022. No funciona en una laptop DDR3L ni DDR5.")],
+ ["RAM DDR5 SODIMM "+v,"ddr5 sodimm "+q,"Formato pequeño (SODIMM), más rápida que la DDR4.",M(n,u,"Solo para laptops recientes que usan DDR5 (más o menos desde 2022).")],
+ ["RAM DDR3L SODIMM "+v,"ddr3l sodimm "+q,"Formato pequeño (SODIMM) para laptops antiguas. Sirve para restaurar equipos viejos.",M(n,u,"Solo para laptops de más o menos antes de 2016. Revisa el máximo de RAM que admite tu modelo.")]]}}
+if(T.k==="lssd"){var s=v==="1TB"?1000:parseInt(v,10),n2=s<=256?"Básico":(s<=500?"Medio":"Alto"),u2=s<=256?"El sistema y pocos programas":(s<=500?"El sistema, tus programas y algunos juegos":"Muchos juegos y archivos"),z=v.toLowerCase();
+ return{kind:"lssd",titulo:"SSD de "+v+" para laptop",mix:"Ten en cuenta: ",items:[
+ ["SSD NVMe M.2 "+v,"nvme m.2 "+z,"El más rápido. Es una tira pequeña que va en una ranura M.2 de la placa de la laptop.",M(n2,u2,"Necesita una ranura M.2 que admita NVMe: revisa el manual de tu laptop.")],
+ ["SSD SATA 2,5 pulgadas "+v,"sata 2.5 "+z,"Tiene la forma de un disco duro tradicional y va con cable SATA.",M(n2,u2,"Para laptops con disco duro de 2,5 pulgadas, las más viejas. Es la mejora más fácil y económica.")],
+ ["SSD M.2 SATA "+v,"m.2 sata "+z,"Tira M.2 pero con velocidad SATA: más lenta que un NVMe.",M(n2,u2,"Para ranuras M.2 que solo admiten SATA. Revisa el manual antes de comprar.")]]}}
+var md=(T.mv||"").trim(),R=REP[v];
+if(!md)return{kind:"rep",titulo:v+" para tu laptop",need:"Escribe arriba el modelo exacto de tu laptop (por ejemplo, Lenovo IdeaPad 3 o HP 15-dw). Lo encuentras en una etiqueta debajo de la laptop o en la factura."};
+return{kind:"rep",titulo:v+" para "+md,sub:": opciones",mix:"Ten en cuenta: ",items:[
+ [v+" compatible con "+md,{es:R[0]+" "+md,en:R[1]+" "+md,pt:R[2]+" "+md},"Pieza fabricada por otras marcas para tu modelo. Es más económica que la original.",M("Compatible","Un reemplazo más económico",R[3])],
+ [v+" original de "+md,{es:R[0]+" original "+md,en:"original "+R[1]+" "+md,pt:R[2]+" original "+md},"Pieza de la misma marca de tu laptop. Cuesta más pero la calidad es más segura.",M("Original","La pieza de la misma marca de tu laptop",R[3])]]}}
+var TILES_LAP=[
+{k:"lap",t:"Laptop",d:"Es el computador portátil completo: trae pantalla, teclado, batería, procesador, memoria y almacenamiento en un solo equipo. Elige para qué la vas a usar y te muestro configuraciones recomendadas, para que busques por características y no por nombres raros.",o:["Estudio y oficina","Juegos","Diseño y edición"],v:"Estudio y oficina"},
+{k:"lram",t:"Memoria RAM",d:"Es la memoria de trabajo de la laptop. Si la tuya va lenta con varias pestañas o programas abiertos, ampliarla es una mejora económica. Usa un formato más pequeño que el de un PC de escritorio (SODIMM) y debe ser del mismo tipo que usa tu laptop: DDR3L, DDR4 o DDR5.",o:["8GB","16GB","32GB"],v:"16GB"},
+{k:"lssd",t:"SSD",d:"Es donde se guardan el sistema y tus archivos. Cambiar un disco duro viejo por un SSD es la mejora que más se nota en una laptop: enciende y abre programas en segundos. Revisa si tu laptop usa M.2 o el formato de 2,5 pulgadas.",o:["256GB","500GB","1TB"],v:"500GB"},
+{k:"rep",t:"Repuestos",d:"Piezas para reparar o restaurar tu laptop. Cada modelo usa piezas distintas, así que escribe el modelo exacto de tu laptop y te llevo a las búsquedas de esa pieza.",o:["Batería","Cargador","Pantalla","Teclado"],v:"Batería",inp:"Modelo de tu laptop (ej. HP 15)"},
+{k:"cable",acc:"cable",t:"Cables",d:"Elige un cable para conectar tu laptop a un monitor, la red, audífonos o un dispositivo USB. Revisa los conectores de ambos lados y el largo que necesitas.",o:["HDMI","DisplayPort","Ethernet","USB/USB-C","Audio 3,5 mm"],v:"HDMI"},
+{k:"adapt",acc:"adapt",t:"Adaptadores",d:"Añade puertos o conecta una pantalla. Confirma que tu laptop admita la función del adaptador; no todos los USB-C transmiten video.",o:["USB-C a HDMI","Hub USB","Wi-Fi USB","Bluetooth USB","HDMI a VGA"],v:"USB-C a HDMI"},
+{k:"periph",acc:"periph",t:"Periféricos",d:"Busca monitor, teclado, mouse, audio o cámara para tu laptop. Comprueba los puertos, la resolución y la distribución del teclado.",o:["Monitor externo","Teclado y mouse","Audífonos o parlantes","Webcam"],v:"Monitor externo"}];
+var ACCESSORY_DATA={
+cable:{
+"HDMI":["Cable HDMI para monitor",{es:"cable HDMI para monitor PC",en:"HDMI cable for PC monitor",pt:"cabo HDMI para monitor de PC"},"Lleva imagen y sonido desde el equipo a una pantalla.","Que ambos tengan puerto HDMI; elige una versión adecuada para la resolución y frecuencia (Hz) de la pantalla.","Conectar una pantalla"],
+"DisplayPort":["Cable DisplayPort para monitor",{es:"cable DisplayPort para monitor",en:"DisplayPort monitor cable",pt:"cabo DisplayPort para monitor"},"Conecta una pantalla con DisplayPort, común en monitores de PC.","Que el equipo y la pantalla tengan DisplayPort y que la versión admita la resolución y los Hz que quieres.","Conectar una pantalla"],
+"Ethernet":["Cable de red Ethernet RJ45",{es:"cable de red Ethernet RJ45 Cat6",en:"RJ45 Cat6 Ethernet cable",pt:"cabo de rede Ethernet RJ45 Cat6"},"Conecta el PC o la laptop al router por cable para tener una red estable.","Que ambos tengan puerto de red RJ45 y que el cable alcance al router.","Conectar el equipo al router"],
+"USB/USB-C":["Cable USB o USB-C de datos y carga",{es:"cable USB C USB A datos carga",en:"USB-C USB-A data charging cable",pt:"cabo USB-C USB-A dados carregamento"},"Sirve para cargar dispositivos o conectar accesorios y transferir archivos.","Revisa el tipo de conector en cada extremo y si necesitas datos, carga rápida o ambas cosas.","Conectar un accesorio"],
+"Audio 3,5 mm":["Cable de audio de 3,5 mm",{es:"cable auxiliar 3.5 mm audio",en:"3.5mm audio cable",pt:"cabo de áudio auxiliar 3,5 mm"},"Conecta audífonos o parlantes con entrada de 3,5 mm.","Comprueba que ambos dispositivos tengan esta entrada y si necesitas un cable estéreo o con micrófono integrado.","Conectar audífonos o parlantes"],
+"SATA interno":["Cable de datos SATA para disco",{es:"cable datos SATA disco SSD PC",en:"SATA data cable SSD HDD PC",pt:"cabo dados SATA SSD HD PC"},"Conecta un disco SATA interno a la placa madre de un PC de escritorio.","Además del cable de datos, el disco necesita alimentación SATA desde la fuente y un puerto libre en la placa.","Conectar un disco interno"]},
+adapt:{
+"USB-C a HDMI":["Adaptador USB-C a HDMI",{es:"adaptador USB C a HDMI monitor",en:"USB-C to HDMI adapter monitor",pt:"adaptador USB-C para HDMI monitor"},"Permite conectar una pantalla HDMI a un puerto USB-C.","El puerto USB-C del equipo debe admitir salida de video; confirma también la resolución y los Hz de la pantalla.","Conectar una pantalla"],
+"Hub USB":["Hub o concentrador USB",{es:"hub USB C HDMI USB ethernet",en:"USB-C hub HDMI USB Ethernet",pt:"hub USB-C HDMI USB Ethernet"},"Añade conexiones USB, video o red cuando el equipo tiene pocos puertos.","Comprueba el conector del hub, los puertos que necesitas y si requiere alimentación externa.","Añadir puertos"],
+"Wi-Fi USB":["Adaptador Wi-Fi USB",{es:"adaptador Wi-Fi USB para PC",en:"USB Wi-Fi adapter PC",pt:"adaptador Wi-Fi USB para PC"},"Añade conexión Wi-Fi a equipos que no la tienen o necesitan mejor señal.","Revisa que funcione con tu sistema operativo y que admita la banda y velocidad de tu router.","Conectar a Wi-Fi"],
+"Bluetooth USB":["Adaptador Bluetooth USB",{es:"adaptador Bluetooth USB PC",en:"USB Bluetooth adapter PC",pt:"adaptador Bluetooth USB PC"},"Permite conectar audífonos, mouse u otros accesorios Bluetooth.","Comprueba el sistema operativo, la versión de Bluetooth y el alcance que necesitas.","Conectar accesorios Bluetooth"],
+"HDMI a VGA":["Adaptador HDMI a VGA",{es:"adaptador HDMI a VGA activo",en:"active HDMI to VGA adapter",pt:"adaptador HDMI para VGA ativo"},"Conecta una salida HDMI a una pantalla o proyector VGA antiguo.","Respeta el sentido HDMI a VGA; no es lo mismo que VGA a HDMI. VGA no lleva sonido.","Conectar una pantalla antigua"]},
+periph:{
+"Monitor externo":["Monitor para PC o laptop",{es:"monitor para PC HDMI DisplayPort",en:"computer monitor HDMI DisplayPort",pt:"monitor para PC HDMI DisplayPort"},"Muestra la imagen del equipo en una pantalla más grande.","Comprueba las entradas disponibles, resolución, tamaño y frecuencia (Hz); revisa también si necesitas un cable.","Ver imagen en pantalla grande"],
+"Teclado y mouse":["Teclado y mouse para PC",{es:"teclado mouse USB inalámbrico español",en:"keyboard mouse USB wireless",pt:"teclado mouse USB sem fio"},"Permiten escribir y controlar el equipo con comodidad.","Elige conexión USB o Bluetooth y la distribución de teclado que prefieres (español o inglés).","Escribir y usar el equipo"],
+"Audífonos o parlantes":["Audífonos o parlantes",{es:"audífonos parlantes PC USB 3.5mm",en:"computer headphones speakers USB 3.5mm",pt:"fone de ouvido caixa de som PC USB"},"Sirven para escuchar música, clases o llamadas.","Comprueba si se conectan por USB, Bluetooth o conector de 3,5 mm; revisa si incluyen micrófono.","Escuchar audio y hablar"],
+"Webcam":["Webcam USB",{es:"webcam USB para PC",en:"USB webcam for computer",pt:"webcam USB para computador"},"Añade cámara para videollamadas o clases.","Revisa el conector USB, la resolución, el micrófono integrado y cómo se fija a tu pantalla.","Hacer videollamadas"]}
+};
+function interpretAccessory(T,mode){
+ var item=ACCESSORY_DATA[T.acc]&&ACCESSORY_DATA[T.acc][T.v];
+ if(!item)return{kind:"acc",icon:T.k,titulo:"Accesorios",items:[]};
+ var device=mode==="lap"?"laptop":"PC";
+ return{kind:"acc",icon:T.k,titulo:T.t+" para "+device,sub:": qué buscar",mix:"Qué revisar: ",items:[[item[0],item[1],item[2]+" Busca la versión adecuada para tu "+device+".",M("Accesorio",item[4],item[3])]]}
+}
+var TILES=TILES_PC,MODE="pc";
+function pick(i,sc){cur=i;TILES.forEach(function(x,j){x.el.classList.toggle("sel",j===i);x.btn.setAttribute("aria-pressed",j===i)});search(sc)}
+var tiles=document.getElementById("tiles");
+function buildTiles(){tiles.innerHTML="";cur=-1;out.innerHTML='<p class="note">Elige un componente para ver los modelos recomendados.</p>';out.className="";
+TILES.forEach(function(t,i){
+ var w=el("div","tile k k-"+t.k),top=el("div","tl");
+ top.appendChild(el("span","tn",t.t));
+ if(t.o){var sl=document.createElement("select");sl.setAttribute("aria-label","Opciones de "+t.t);
+  t.o.forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;sl.appendChild(o)});
+  sl.value=t.v;sl.onchange=function(){t.v=sl.value;pick(i,cur!==i)};top.appendChild(sl)}
+ var b=el("button","tb");b.type="button";b.setAttribute("aria-pressed","false");
+ b.innerHTML='<span class="timg">'+icon(t.k)+'</span><span class="tdesc"></span>';
+ b.lastChild.textContent=t.d;
+ b.onclick=function(){pick(i,true)};
+ w.appendChild(top);
+ if(t.inp){var mi=document.createElement("input");mi.type="text";mi.className="mdl";mi.placeholder=t.inp;mi.setAttribute("aria-label",t.inp);mi.value=t.mv||"";mi.oninput=function(){t.mv=mi.value;if(cur===i)search(false)};mi.onfocus=function(){if(cur!==i)pick(i,false)};w.appendChild(mi)}
+ w.appendChild(b);tiles.appendChild(w);t.el=w;t.btn=b});gloss(tiles)}
+buildTiles();
+var sp=document.getElementById("pais"),sbox=document.getElementById("stores");
+COUNTRIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0];sp.appendChild(o)});
+var gc=guessCountry(),gi=-1;COUNTRIES.forEach(function(c,i){if(c[1]===gc)gi=i});
+if(gi>-1){cc=COUNTRIES[gi];sp.value=gi;document.getElementById("paisNote").hidden=false}else{sp.value=4}
+function renderStores(){
+ sbox.innerHTML="";
+ var ids=[].concat(cc[2]?["ml"]:[],cc[3],INTL);
+ ids.forEach(function(id){
+  var st=STORES.filter(function(x){return x.id===id})[0];
+  var l=document.createElement("label"),i=document.createElement("input");
+  i.type="checkbox";i.value=id;i.checked=!!ON[id];
+  i.onchange=function(){ON[id]=i.checked;search(false)};
+  l.appendChild(i);l.appendChild(document.createTextNode(" "+nm(st)));sbox.appendChild(l)});
+ document.getElementById("intl").textContent="eBay, Amazon, Newegg y AliExpress son tiendas del exterior: para recibir lo que compres ahí necesitas casillero o courier.";gloss(document.getElementById("intl"))}
+sp.onchange=function(){cc=COUNTRIES[+sp.value];renderStores();search(false)};
+renderStores();
+document.querySelectorAll("input[name=est]").forEach(function(r){r.onchange=function(){search(false)}});
+
+function search(scroll){
+if(cur<0)return;
+var T=TILES[cur],est=document.querySelector("input[name=est]:checked").value;
+var ids=[].slice.call(document.querySelectorAll("#stores input:checked")).map(function(i){return i.value});
+var sel=STORES.filter(function(s){return ids.indexOf(s.id)>-1});
+out.innerHTML="";out.className="";
+if(!sel.length){out.appendChild(el("p","note","Elige al menos una tienda."));return}
+var r=T.acc?interpretAccessory(T,MODE):(MODE==="lap"?interpretLap(T):interpret(T.q.replace("{v}",T.v||"")));out.className="k k-"+r.kind;
+if(r.need){out.appendChild(el("h3","",r.titulo));out.appendChild(el("p","note",r.need));return}
+out.appendChild(el("h3","",r.titulo+(r.sub||": modelos recomendados")));
+out.appendChild(el("p","note","Cada enlace abre la búsqueda en la tienda. Donde la tienda lo permite, sale ordenada de menor a mayor precio; en las demás, ordénala desde la tienda. El filtro de estado solo funciona en Mercado Libre y eBay. "+(r.kind==="acc"?"Comprueba conectores y especificaciones del accesorio exacto antes de comprar.":(MODE==="lap"?"Confirma que sea compatible con tu laptop antes de comprar.":"Confirma la compatibilidad con el resto de tu PC antes de comprar."))));
+if(r.extra)out.appendChild(el("p","note",r.extra));
+var gd=GUIA[r.kind],dt=document.createElement("details");dt.className="guia";dt.open=true;
+dt.appendChild(el("summary","",gd.t));var ul=document.createElement("ul");gd.l.forEach(function(x){ul.appendChild(el("li","",x))});dt.appendChild(ul);dt.appendChild(el("p","tip","Consejo: "+gd.tip));out.appendChild(dt);
+r.items.forEach(function(it){
+ var d=el("div","item"),ic=el("div","ico"),tx=el("div");
+ ic.innerHTML=icon(r.icon||r.kind);
+ tx.appendChild(el("b","",it[0]));
+var m=it[3]||META[it[1]]||dyn(r,it);
+ if(m){var u=el("p","use");u.appendChild(el("span","pill",r.kind==="mb"||r.kind==="rep"||r.kind==="acc"?m.n:"Nivel "+m.n.toLowerCase()));u.appendChild(document.createTextNode("Ideal para: "+m.u+"."));tx.appendChild(u)}
+ tx.appendChild(el("p","",it[2]));
+ if(m){var c=el("p","mix");c.appendChild(el("b","",r.mix||"Se combina con: "));c.appendChild(document.createTextNode(m.c));tx.appendChild(c)}
+ tx.appendChild(links(it[1],sel,est,r.kind));
+ d.appendChild(ic);d.appendChild(tx);out.appendChild(d)});
+if(r.kind!=="rep"){
+ var cx=el("div","item"),cic=el("div","ico"),ctx=el("div"),ci=document.createElement("input"),cl=el("div");
+ cic.innerHTML=icon(r.icon||r.kind);ctx.appendChild(el("b","","¿No está el que buscas?"));ctx.appendChild(el("p","","Escribe el modelo exacto y te llevo a las búsquedas en las tiendas."));
+ ci.type="text";ci.className="mdl";ci.placeholder="Ej. "+({cpu:"Intel Core i3-9100F",gpu:"NVIDIA GTX 1060",mb:"Gigabyte B365M",psu:"Corsair CV550",ram:"DDR4 8GB 2666",ssd:"Kingston A400 480GB",lap:"HP 15 Ryzen 5",lram:"DDR4 8GB",lssd:"NVMe 500GB",acc:"cable USB-C a HDMI"}[r.kind]||"");ci.setAttribute("aria-label","Modelo que buscas");
+ ci.oninput=function(){cl.innerHTML="";var v=ci.value.trim();if(v)cl.appendChild(links(v,sel,est,r.kind))};
+ ctx.appendChild(ci);ctx.appendChild(cl);cx.appendChild(cic);cx.appendChild(ctx);out.appendChild(cx)}
+gloss(out);
+if(scroll)out.scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* ---------- Motor reutilizable del verificador ---------- */
+function mkCompat(o){
+var list=document.getElementById(o.list),outE=document.getElementById(o.out),svg=document.getElementById(o.svg),clr=document.getElementById(o.clr),KINDS=o.kinds,CAT=o.cat,SEL=o.sel,OPEN=null,RANK={bad:3,warn:2,ok:1};
+function nrm(t){return norm(t).replace(/[^a-z0-9]+/g," ").trim()}
+function closeP(){if(OPEN){OPEN.panel.hidden=true;OPEN.btn.setAttribute("aria-expanded","false");OPEN=null}}
+function update(){
+ var any=false;
+ KINDS.forEach(function(K,i){
+  var k=K[0],it=SEL[k],b=list.children[i].querySelector(".cbb");
+  b.querySelector("small").hidden=!it;b.querySelector("small").textContent=K[1];
+  var sp=b.querySelector(".cbt>span");sp.textContent=it?it.n:K[1];sp.className=it?"":"ph";
+  var g=svg.querySelector("#p-"+k);g.setAttribute("class","part"+(it?" on":""));if(it)any=true});
+ svg.classList.toggle("has",any);clr.hidden=!any;
+ outE.innerHTML="";
+ if(!any){outE.appendChild(el("p","note",o.m1));return}
+ var F=o.check(),worst={};
+ F.forEach(function(f){f.p.forEach(function(k){if(RANK[f.l]&&(!worst[k]||RANK[f.l]>RANK[worst[k]]))worst[k]=f.l})});
+ Object.keys(worst).forEach(function(k){var g=svg.querySelector("#p-"+k);g.setAttribute("class","part on s-"+worst[k])});
+ var has=function(l){return F.some(function(f){return f.l===l})};
+ var V=has("bad")?["bad","✕","Hay algo que no encaja"]:(has("warn")?["warn","!","Casi todo encaja, pero hay cosas por revisar"]:(has("ok")?["ok","✓","Lo que elegiste encaja"]:["info","i",o.vi]));
+ var vd=el("div","fd vd k k-"+V[0]);vd.appendChild(el("span","ic",V[1]));vd.appendChild(el("b","",V[2]));outE.appendChild(vd);
+ var ord={bad:0,warn:1,info:2,ok:3},ic={bad:"✕",warn:"!",info:"i",ok:"✓"};
+ F.sort(function(a,b){return ord[a.l]-ord[b.l]}).forEach(function(f){
+  var d=el("div","fd k k-"+f.l),t=el("div");d.appendChild(el("span","ic",ic[f.l]));t.appendChild(el("b","",f.t));t.appendChild(el("p","",f.x));d.appendChild(t);outE.appendChild(d)});
+ if(!F.length){outE.appendChild(el("p","note",o.m2))}
+ gloss(outE)
+}
+KINDS.forEach(function(K,idx){
+ var k=K[0],cb=el("div","cb k k-"+k),btn=el("button","cbb");btn.type="button";btn.setAttribute("aria-haspopup","listbox");btn.setAttribute("aria-expanded","false");
+ btn.innerHTML='<span class="num"></span><span class="cbt"><small></small><span></span></span><span class="chev" aria-hidden="true">⌄</span>';
+ btn.querySelector(".num").textContent=idx+1;
+ var panel=el("div","cbp"),inp=document.createElement("input"),ul=document.createElement("ul"),act=-1,cur=[];
+ panel.hidden=true;inp.type="text";inp.placeholder="Escribe el componente (ej. "+o.ph[k]+")";inp.setAttribute("aria-label","Buscar "+K[1]);
+ ul.setAttribute("role","listbox");panel.appendChild(inp);panel.appendChild(ul);cb.appendChild(btn);cb.appendChild(panel);list.appendChild(cb);
+ function choose(it){if(it)SEL[k]=it;else delete SEL[k];closeP();update();btn.focus()}
+ function fill(q){
+  var tk=nrm(q).split(" ").filter(Boolean);
+  cur=CAT[k].filter(function(it){var h=nrm(it.n);return tk.every(function(t){return h.indexOf(t)>-1})});
+  var cu=(o.parse&&o.parse[k]&&tk.length)?o.parse[k](q):null;if(cu)cur.push(cu);
+  ul.innerHTML="";act=cur.length?0:-1;
+  if(SEL[k]){var r=el("li","","Quitar selección");r.onclick=function(){choose(null)};ul.appendChild(r)}
+  if(!cur.length){var e=el("li","","No encontramos ese componente. Escribe el modelo completo (por ejemplo "+o.ph[k]+") y trataremos de reconocerlo.");e.style.cursor="default";ul.appendChild(e)}
+  cur.forEach(function(it,i){var li=el("li",i===act?"act":"");li.setAttribute("role","option");li.appendChild(document.createTextNode(it===cu?"Usar «"+q.trim()+"» como otro modelo":it.n));if(it.s)li.appendChild(el("small","",it.s));li.onclick=function(){choose(it)};ul.appendChild(li)})}
+ function mark(){[].slice.call(ul.querySelectorAll("li[role=option]")).forEach(function(li,i){li.classList.toggle("act",i===act);if(i===act)li.scrollIntoView({block:"nearest"})})}
+ btn.onclick=function(){if(OPEN&&OPEN.panel===panel){closeP();return}closeP();panel.hidden=false;btn.setAttribute("aria-expanded","true");OPEN={panel:panel,btn:btn,el:cb};inp.value="";fill("");inp.focus()};
+ inp.oninput=function(){fill(inp.value)};
+ inp.onkeydown=function(e){
+  if(e.key==="ArrowDown"){e.preventDefault();if(cur.length){act=(act+1)%cur.length;mark()}}
+  else if(e.key==="ArrowUp"){e.preventDefault();if(cur.length){act=(act-1+cur.length)%cur.length;mark()}}
+  else if(e.key==="Enter"){e.preventDefault();if(act>-1)choose(cur[act])}
+  else if(e.key==="Escape"){closeP();btn.focus()}}});
+document.addEventListener("click",function(e){if(OPEN&&!OPEN.el.contains(e.target))closeP()});
+clr.onclick=function(){Object.keys(SEL).forEach(function(k){delete SEL[k]});closeP();update()};
+update();
+return{update:update,getSelection:function(){var r={};Object.keys(SEL).forEach(function(k){r[k]=SEL[k]});return r},setSelection:function(values){Object.keys(SEL).forEach(function(k){delete SEL[k]});Object.keys(values).forEach(function(k){SEL[k]=values[k]});closeP();update()}}}
+
+/* ---------- Compatibilidad ---------- */
+var COMPAT=null;
+(function(){
+var SOCK={LGA1700:"LGA1700 (Intel de 12.ª a 14.ª generación)",LGA1200:"LGA1200 (Intel de 10.ª y 11.ª generación)",LGA1151:"LGA1151 (Intel de 8.ª y 9.ª generación)",AM4:"AM4 (AMD Ryzen 3000 a 5000)",AM5:"AM5 (AMD Ryzen 7000 y 9000)",LGA1151v1:"LGA1151 (Intel de 6.ª y 7.ª generación)",LGA1851:"LGA1851 (Intel Core Ultra 200)"};
+var KINDS=[["cpu","CPU"],["gpu","Tarjeta de video"],["mb","Placa madre"],["psu","Fuente"],["ram","Memoria RAM"],["ssd","SSD (Almacenamiento)"]];
+var CAT={},SEL={},OPEN=null;
+/* [nombre, socket, generación, ¿trae gráficos integrados?, memoria] */
+CAT.cpu=[["Intel Core i3-12100F","LGA1700",12,0,"DDR4/DDR5"],["Intel Core i5-12400F","LGA1700",12,0,"DDR4/DDR5"],["Intel Core i5-13400F","LGA1700",13,0,"DDR4/DDR5"],["Intel Core i5-14400F","LGA1700",14,0,"DDR4/DDR5"],["Intel Core i7-12700","LGA1700",12,1,"DDR4/DDR5"],
+["Intel Core i3-10100F","LGA1200",10,0,"DDR4"],["Intel Core i5-10400F","LGA1200",10,0,"DDR4"],["Intel Core i5-11400F","LGA1200",11,0,"DDR4"],["Intel Core i5-9400F","LGA1151",9,0,"DDR4"],["Intel Core i5-8400","LGA1151",8,1,"DDR4"],
+["AMD Ryzen 5 3600","AM4",3,0,"DDR4"],["AMD Ryzen 5 5500","AM4",5,0,"DDR4"],["AMD Ryzen 5 5600","AM4",5,0,"DDR4"],["AMD Ryzen 5 5600X","AM4",5,0,"DDR4"],["AMD Ryzen 5 5600G","AM4",5,1,"DDR4"],["AMD Ryzen 7 5700X","AM4",5,0,"DDR4"],["AMD Ryzen 5 7600","AM5",7,1,"DDR5"]]
+.map(function(a){return{n:a[0],p:a[1],g:a[2],i:a[3],m:a[4],s:"Socket "+a[1]+" · "+a[4]+(a[3]?" · con gráficos integrados":"")}});
+/* [nombre, vatios recomendados, ¿es Intel Arc?] */
+CAT.gpu=[["NVIDIA GT 1030",300,0],["NVIDIA GTX 1650",300,0],["NVIDIA GTX 1660 Super",450,0],["NVIDIA RTX 2060",500,0],["NVIDIA RTX 3060",550,0],["NVIDIA RTX 4060",450,0],["AMD RX 580",500,0],["AMD RX 5700 XT",600,0],["AMD RX 6600",450,0],["AMD RX 6650 XT",500,0],["AMD RX 7600",550,0],["Intel Arc A380",450,1],["Intel Arc A580",600,1],["Intel Arc A750",600,1]]
+.map(function(a){return{n:a[0],w:a[1],arc:a[2],s:"Fuente recomendada: unos "+a[1]+" W"}});
+/* [chipset, socket, memoria, ranura M.2 (1 sí, 0 revisar)] */
+var PSHORT={AM4:"AM4",AM5:"AM5",LGA1700:"LGA1700",LGA1200:"LGA1200",LGA1151:"LGA1151, 8.ª y 9.ª gen",LGA1151v1:"LGA1151, 6.ª y 7.ª gen",LGA1851:"LGA1851"};
+var CH=[["A320","AM4","DDR4",0],["B350","AM4","DDR4",1],["X370","AM4","DDR4",1],["B450","AM4","DDR4",1],["X470","AM4","DDR4",1],["A520","AM4","DDR4",1],["B550","AM4","DDR4",1],["X570","AM4","DDR4",1],
+["A620","AM5","DDR5",1],["B650","AM5","DDR5",1],["X670","AM5","DDR5",1],["B850","AM5","DDR5",1],["X870","AM5","DDR5",1],
+["H610","LGA1700","DDR4/DDR5",1],["B660","LGA1700","DDR4/DDR5",1],["H670","LGA1700","DDR4/DDR5",1],["Z690","LGA1700","DDR4/DDR5",1],["B760","LGA1700","DDR4/DDR5",1],["H770","LGA1700","DDR4/DDR5",1],["Z790","LGA1700","DDR4/DDR5",1],
+["H410","LGA1200","DDR4",0],["B460","LGA1200","DDR4",1],["H470","LGA1200","DDR4",1],["Z490","LGA1200","DDR4",1],["H510","LGA1200","DDR4",1],["B560","LGA1200","DDR4",1],["H570","LGA1200","DDR4",1],["Z590","LGA1200","DDR4",1],
+["H310","LGA1151","DDR4",0],["B360","LGA1151","DDR4",1],["B365","LGA1151","DDR4",1],["H370","LGA1151","DDR4",1],["Z370","LGA1151","DDR4",1],["Z390","LGA1151","DDR4",1],
+["H110","LGA1151v1","DDR4",0],["B150","LGA1151v1","DDR4",0],["H170","LGA1151v1","DDR4",1],["Z170","LGA1151v1","DDR4",1],["B250","LGA1151v1","DDR4",1],["H270","LGA1151v1","DDR4",1],["Z270","LGA1151v1","DDR4",1],
+["B860","LGA1851","DDR5",1],["H810","LGA1851","DDR5",1],["Z890","LGA1851","DDR5",1]];
+CAT.mb=CH.map(function(r){return mbItem(r)});
+CAT.psu=[300,350,400,450,500,550,600,650,700,750,850,1000].map(function(w){return{n:"Fuente de "+w+" W",w:w,s:""}});
+CAT.ram=[];["DDR4","DDR5"].forEach(function(t){[8,16,32].forEach(function(g){CAT.ram.push({n:"Memoria RAM "+g+" GB "+t,t:t,s:""})})});
+CAT.ssd=[];["NVMe","SATA"].forEach(function(t){[["256 GB"],["500 GB"],["1 TB"]].forEach(function(g){CAT.ssd.push({n:"SSD "+t+" "+g[0],t:t,s:t==="NVMe"?"Va en la ranura M.2":"Va con cable SATA"})})});
+
+function nrm(t){return norm(t).replace(/[^a-z0-9]+/g," ").trim()}
+function closeP(){if(OPEN){OPEN.panel.hidden=true;OPEN.btn.setAttribute("aria-expanded","false");OPEN=null}}
+
+/* ---------- Reglas ---------- */
+function check(){
+var F=[],cpu=SEL.cpu,gpu=SEL.gpu,mb=SEL.mb,psu=SEL.psu,ram=SEL.ram,ssd=SEL.ssd;
+function add(l,p,t,x){F.push({l:l,p:p,t:t,x:x})}
+if(cpu&&mb){
+ if(cpu.p!==mb.p)add("bad",["cpu","mb"],"El procesador y la placa madre no encajan","El procesador usa el socket "+SOCK[cpu.p]+" y la placa madre usa "+SOCK[mb.p]+". Tienen que ser del mismo socket: cambia uno de los dos.");
+ else{var c=mb.c,g=cpu.g,m=null,bad=false;
+  if(cpu.p==="AM4"&&g>=4&&(c==="B450"||c==="X470"))m="Es compatible, pero la placa necesita tener la BIOS actualizada para Ryzen 5000. Pregunta al vendedor si ya viene actualizada.";
+  else if(cpu.p==="AM4"&&g===3&&(c==="A320"||c==="B350"||c==="X370"))m="Es compatible, pero la placa necesita tener la BIOS actualizada para Ryzen 3000. Pregunta al vendedor si ya viene actualizada.";
+  else if(cpu.p==="AM4"&&g>=4&&(c==="A320"||c==="B350"||c==="X370"))m="Casi nunca funciona: pocas placas de esa serie admiten Ryzen 4000 o 5000. Mejor elige una B450 (con BIOS actualizada), A520 o B550.";
+  else if(cpu.p==="LGA1700"&&g>=13&&(c==="H610"||c==="B660"||c==="H670"||c==="Z690"))m="Es compatible, pero la placa necesita la BIOS actualizada para esta generación. Pregunta al vendedor si ya viene lista.";
+  else if(cpu.p==="LGA1151"&&g===9&&(c==="B360"||c==="H310"||c==="H370"||c==="Z370"))m="Es compatible, pero la placa necesita la BIOS actualizada para los procesadores de 9.ª generación. Pregunta al vendedor si ya viene lista.";
+  else if(cpu.p==="LGA1200"&&g===11&&(c==="H410"||c==="B460")){bad=true;m="Los procesadores Intel de 11.ª generación no son compatibles con las placas H410 y B460, aunque actualices la BIOS. Elige una placa compatible para ese procesador.";}
+  else if(cpu.p==="LGA1200"&&g===11&&(c==="H470"||c==="Z490"))m="Es compatible, pero la placa necesita la BIOS actualizada para 11.ª generación. Pregunta al vendedor si ya viene lista.";
+  else if(cpu.p==="AM4"&&g<=2&&(c==="A520"||c==="B550"||c==="X570"))m="AMD no admite oficialmente ese procesador en placas de la serie 500. Confirma en la página del fabricante de la placa.";
+  if(m)add(bad?"bad":"warn",["cpu","mb"],bad?"El procesador y la placa no son compatibles":"Encajan, pero con un detalle",m);
+  else add("ok",["cpu","mb"],"Procesador y placa madre encajan","Los dos usan el mismo socket: "+SOCK[cpu.p]+".")}}
+if(ram){
+ if(mb){
+  if(mb.m.split("/").indexOf(ram.t)<0)add("bad",["mb","ram"],"La memoria no entra en esa placa madre","La placa madre usa memoria "+mb.m+" y elegiste "+ram.t+". Son distintas y no se pueden mezclar: elige memoria "+mb.m+".");
+  else if(mb.m==="DDR4/DDR5")add("warn",["mb","ram"],"Revisa si tu placa es DDR4 o DDR5","Esta placa se vende en versión DDR4 y en versión DDR5. Mira la ficha de la tuya antes de comprar: la memoria de tipo equivocado no funciona.");
+  else add("ok",["mb","ram"],"La memoria y la placa madre encajan","Las dos usan "+ram.t+".")}
+ else if(cpu&&(cpu.m.split("/").indexOf(ram.t)<0))add("bad",["cpu","ram"],"La memoria no es del tipo que usa ese procesador","Este procesador solo funciona con memoria "+cpu.m+" y elegiste "+ram.t+".")}
+if(gpu&&psu&&!gpu.w)add("info",["gpu","psu"],"No sabemos los vatios que pide esa tarjeta","Búscalos en la caja o en la ficha del fabricante (aparecen como fuente recomendada) y compáralos con los "+psu.w+" W de tu fuente.");
+else if(gpu&&psu){
+ var tx="La tarjeta recomienda una fuente de unos "+gpu.w+" W y la tuya es de "+psu.w+" W.";
+ if(psu.w>=gpu.w)add("ok",["gpu","psu"],"La fuente alcanza para la tarjeta",tx);
+ else if(psu.w>=gpu.w-100)add("warn",["gpu","psu"],"La fuente queda justa",tx+" Puede funcionar en un equipo sencillo, pero es mejor una un poco más grande.");
+ else add("bad",["gpu","psu"],"La fuente se queda corta",tx+" Elige una de más vatios para que el PC no se apague ni se dañe.")}
+else if(gpu&&!psu&&gpu.w)add("info",["gpu"],"Piensa en la fuente","Esta tarjeta pide una fuente de unos "+gpu.w+" W. Elige tu fuente para comprobar si alcanza.");
+if(cpu&&!gpu)add("info",["cpu"],cpu.i?"Puedes empezar sin tarjeta de video":"Necesitas tarjeta de video",cpu.i?"Este procesador trae gráficos integrados, así que da imagen sin tarjeta de video. Puedes agregarla después.":"Este procesador no trae gráficos integrados: sin una tarjeta de video no habrá imagen en la pantalla.");
+if(ssd&&ssd.t==="NVMe"){
+ if(mb&&mb.m2)add("ok",["ssd","mb"],"El SSD y la placa madre encajan","La placa tiene ranura M.2 para un SSD NVMe.");
+ else if(mb)add("warn",["ssd","mb"],"Revisa que tu placa tenga ranura M.2","Algunas placas de este tipo no la traen. Mira la ficha de la tuya o usa un SSD SATA, que va con cable.");
+ else add("info",["ssd"],"Revisa la ranura M.2","Un SSD NVMe necesita una ranura M.2 en la placa madre. Elige tu placa para comprobarlo.")}
+else if(ssd)add("ok",["ssd"],"El SSD SATA es fácil de instalar","Se conecta con cable a casi cualquier placa madre.");
+if(gpu&&gpu.arc&&mb&&(mb.p==="LGA1151"||mb.p==="LGA1151v1"||mb.c==="A320"))add("warn",["gpu","mb"],"Esa tarjeta rinde mal con una placa tan vieja","Las Intel Arc necesitan una función llamada Resizable BAR, que las placas muy viejas no tienen. Mejor elige otra tarjeta o una placa más nueva.");
+return F}
+
+/* ---------- Reconocer modelos que no están en la lista ---------- */
+function mbItem(r,txt){return{n:"Placa madre "+r[0]+" ("+(txt||PSHORT[r[1]])+")",c:r[0],p:r[1],m:r[2],m2:r[3],s:txt?"Chipset "+r[0]+" · Socket "+r[1]+" · "+r[2]:"Socket "+r[1]+" · "+r[2]}}
+var GW={"gt 1030":300,"gtx 1050":300,"gtx 1050 ti":300,"gtx 1060":400,"gtx 1070":500,"gtx 1070 ti":500,"gtx 1080":500,"gtx 1080 ti":600,"gtx 1650":300,"gtx 1650 super":350,"gtx 1660":450,"gtx 1660 super":450,"gtx 1660 ti":450,"rtx 2060":500,"rtx 2060 super":550,"rtx 2070":550,"rtx 2070 super":650,"rtx 2080":650,"rtx 3050":300,"rtx 3060":550,"rtx 3060 ti":600,"rtx 3070":650,"rtx 3070 ti":750,"rtx 3080":750,"rtx 4060":450,"rtx 4060 ti":550,"rtx 4070":650,"rtx 4070 super":650,"rtx 4070 ti":700,"rtx 4080":750,"rx 550":300,"rx 560":350,"rx 570":450,"rx 580":500,"rx 590":550,"rx 5500 xt":450,"rx 5600 xt":450,"rx 5700":550,"rx 5700 xt":600,"rx 6500 xt":400,"rx 6600":450,"rx 6600 xt":500,"rx 6650 xt":500,"rx 6700 xt":650,"rx 6800":650,"rx 6800 xt":750,"rx 7600":550,"rx 7600 xt":600,"rx 7700 xt":700,"rx 7800 xt":700,"arc a380":450,"arc a580":600,"arc a750":600,"arc a770":650};
+function gpuName(k){var p=k.split(" "),b=p[0];return (b==="rx"?"AMD ":(b==="arc"?"Intel ":"NVIDIA "))+k.toUpperCase().replace("ARC","Arc")}
+function pCpu(t){
+ var n=nrm(t),m;
+ if(m=n.match(/core ultra\s*([3579])\s*(\d{3})([a-z]{0,2})\b/)){var f=/f/.test(m[3]);return{n:"Intel Core Ultra "+m[1]+" "+m[2]+m[3].toUpperCase()+" (otro modelo)",p:"LGA1851",g:15,i:f?0:1,m:"DDR5",s:"Socket LGA1851 · DDR5"+(f?" · sin gráficos integrados":" · con gráficos integrados")}}
+ if(m=n.match(/\bi([3579])\s*(\d{4,5})([a-z]{0,2})\b/)){
+  var d=m[2],gen=d.length===4?+d[0]:+d.slice(0,2);if(gen<6||gen>14)return null;
+  var p=gen<=7?"LGA1151v1":(gen<=9?"LGA1151":(gen<=11?"LGA1200":"LGA1700")),f2=/f/.test(m[3]),mem=p==="LGA1700"?"DDR4/DDR5":"DDR4";
+  return{n:"Intel Core i"+m[1]+"-"+d+m[3].toUpperCase()+" (otro modelo)",p:p,g:gen,i:f2?0:1,m:mem,s:"Socket "+p+" · "+mem+" · "+gen+".ª generación"+(f2?" · sin gráficos integrados":" · con gráficos integrados")}}
+ if(m=n.match(/ryzen\s*([3579])\s*(\d{4})([a-z0-9]{0,4})/)){
+  var g=+m[2][0];if(g<1||g===6||g>9)return null;
+  var am4=g<=5,suf=m[3],ig=am4?(/^g/.test(suf)?1:0):(/^f/.test(suf)?0:1),pp=am4?"AM4":"AM5",mm=am4?"DDR4":"DDR5";
+  return{n:"AMD Ryzen "+m[1]+" "+m[2]+suf.toUpperCase()+" (otro modelo)",p:pp,g:g,i:ig,m:mm,s:"Socket "+pp+" · "+mm+" · serie "+g+"000"+(ig?" · con gráficos integrados":" · sin gráficos integrados")}}
+ return null}
+function pMb(t){var m=nrm(t).match(/\b([abhxz]\d{3})/);if(!m)return null;var c=m[1].toUpperCase(),r=CH.filter(function(x){return x[0]===c})[0];return r?mbItem(r,t.trim().slice(0,30)):null}
+function pGpu(t){var n=nrm(t),m=n.match(/\b(gt|gtx|rtx|rx|arc)\s*([a]?\d{3,4})(\s+(?:ti super|ti|super|xt|xtx|gre))?/);if(!m)return null;
+ var k=(m[1]+" "+m[2]+(m[3]?" "+m[3].trim():"")).replace(/\s+/g," "),w=GW[k]||null;
+ return{n:gpuName(k)+" (otro modelo)",w:w,arc:m[1]==="arc"?1:0,s:w?"Fuente recomendada: unos "+w+" W (aprox.)":"No sabemos los vatios que recomienda"}}
+function pPsu(t){var ms=nrm(t).match(/\d{3,4}/g)||[],w=0;ms.forEach(function(x){if(!w&&+x>=200&&+x<=2000)w=+x});return w?{n:"Fuente de "+w+" W (otro modelo)",w:w,s:""}:null}
+function pRam(t){var n=nrm(t),m=n.match(/ddr\s*([345])/);if(!m)return null;var g=n.match(/(\d{1,3})\s*gb/),ty="DDR"+m[1];return{n:"Memoria RAM "+(g?g[1]+" GB ":"")+ty+" (otro modelo)",t:ty,s:""}}
+function pSsd(t){var n=nrm(t),ty=null,sz=(n.match(/(\d{3,4})\s*gb/)||[])[1],tb=(n.match(/(\d)\s*tb/)||[])[1],lab=sz?sz+" GB":(tb?tb+" TB":"");
+ if(/nvme|pcie/.test(n))ty="nvme";else if(/m\s?2/.test(n)&&/sata/.test(n))ty="m2sata";else if(/sata|2 5|hdd|ssd/.test(n)&&!/m\s?2/.test(n))ty="sata25";else if(/m\s?2/.test(n))ty="nvme";
+ if(!ty)return null;return{n:{nvme:"SSD NVMe M.2",m2sata:"SSD M.2 SATA",sata25:"SSD SATA 2,5 pulgadas"}[ty]+(lab?" "+lab:"")+" (otro modelo)",t:ty,s:""}}
+/* ampliar los menús con modelos frecuentes reconocidos por las mismas reglas */
+["Intel Core i3-8100","Intel Core i5-8500","Intel Core i7-8700","Intel Core i3-9100F","Intel Core i3-9100","Intel Core i5-9400","Intel Core i7-9700","Intel Core i3-10100","Intel Core i5-10400","Intel Core i7-10700","Intel Core i5-11400","Intel Core i7-11700","Intel Core i5-12600K","Intel Core i7-13700K","Intel Core i3-7100","Intel Core i5-7400","Intel Core i7-7700",
+"AMD Ryzen 5 1600","AMD Ryzen 5 2600","AMD Ryzen 3 3100","AMD Ryzen 3 3200G","AMD Ryzen 5 3400G","AMD Ryzen 7 3700X","AMD Ryzen 5 4500","AMD Ryzen 7 5700G","AMD Ryzen 7 5800X","AMD Ryzen 7 5800X3D","AMD Ryzen 5 7600","AMD Ryzen 5 7600X","AMD Ryzen 7 7700","AMD Ryzen 5 9600X","AMD Ryzen 7 9700X"].forEach(function(x){var it=pCpu(x);if(it){it.n=it.n.replace(" (otro modelo)","");if(!CAT.cpu.some(function(c){return c.n===it.n}))CAT.cpu.push(it)}});
+Object.keys(GW).forEach(function(k){var nm=gpuName(k);if(!CAT.gpu.some(function(g){return g.n===nm}))CAT.gpu.push({n:nm,w:GW[k],arc:/^arc/.test(k)?1:0,s:"Fuente recomendada: unos "+GW[k]+" W (aprox.)"})});
+COMPAT=mkCompat({list:"cmpList",out:"cmpOut",svg:"pcsvg",clr:"cmpClr",kinds:KINDS,cat:CAT,sel:SEL,check:check,parse:{cpu:pCpu,gpu:pGpu,mb:pMb,psu:pPsu,ram:pRam,ssd:pSsd},ph:{cpu:"Ryzen 5 5600",gpu:"RTX 3060",mb:"B550",psu:"600",ram:"16 GB DDR4",ssd:"NVMe 500"},m1:"Elige tus piezas con los menús de la derecha. No hace falta completarlos todos: por ejemplo, puedes poner solo un procesador y una placa madre.",m2:"Elige otra pieza relacionada para compararlas: por ejemplo, el procesador con la placa madre.",vi:"Elige más piezas para poder compararlas"});
+var EXAMPLES=[
+{label:"PC sencillo para empezar",parts:{cpu:"AMD Ryzen 5 5600G",mb:"Placa madre B550 (AM4)",psu:"Fuente de 500 W",ram:"Memoria RAM 16 GB DDR4",ssd:"SSD NVMe 500 GB"}},
+{label:"PC equilibrado con tarjeta de video",parts:{cpu:"AMD Ryzen 5 5600",gpu:"NVIDIA RTX 4060",mb:"Placa madre B550 (AM4)",psu:"Fuente de 650 W",ram:"Memoria RAM 16 GB DDR4",ssd:"SSD NVMe 500 GB"}},
+{label:"PC Intel para uso general",parts:{cpu:"Intel Core i5-10400F",gpu:"NVIDIA RTX 3060",mb:"Placa madre B560 (LGA1200)",psu:"Fuente de 600 W",ram:"Memoria RAM 16 GB DDR4",ssd:"SSD NVMe 500 GB"}}
+];
+var presetBox=document.getElementById("buildPresets");
+EXAMPLES.forEach(function(example){var b=el("button","",example.label);b.type="button";b.onclick=function(){var parts={};Object.keys(example.parts).forEach(function(k){var n=example.parts[k],it=CAT[k].filter(function(x){return x.n===n})[0];if(it)parts[k]=it});COMPAT.setSelection(parts)};presetBox.appendChild(b)});
+})();
+
+/* ---------- Compatibilidad de laptops ---------- */
+(function(){
+var KL=[["scr","Pantalla"],["kb","Teclado"],["bat","Batería"],["chg","Cargador"],["ram","Memoria RAM"],["ssd","SSD (Almacenamiento)"]],SEL={},LP={year:"",disk:"",scr:"",chg:""},CAT={};
+var fm=function(n){return String(n).replace(".",",")};
+CAT.scr=[];[13.3,14,15.6,17.3].forEach(function(z){[["HD (1366×768)","hd"],["Full HD (1920×1080)","fhd"]].forEach(function(r){CAT.scr.push({n:'Pantalla de '+fm(z)+'" '+r[0],sz:z,rs:r[1],s:""})})});
+CAT.kb=[["Teclado en español (Latinoamérica)","es"],["Teclado en español (España)","es"],["Teclado en inglés (US)","en"],["Teclado con luz (retroiluminado)","luz"]].map(function(a){return{n:a[0],d:a[1],s:""}});
+CAT.bat=[["Batería original (de la marca de tu laptop)","orig"],["Batería compatible (de otra marca)","comp"]].map(function(a){return{n:a[0],d:a[1],s:""}});
+CAT.chg=[45,65,90,120,135,180].map(function(w){return{n:"Cargador de "+w+" W",w:w,usbc:0,s:""}}).concat([{n:"Cargador USB-C de 65 W",w:65,usbc:1,s:"Solo si tu laptop carga por USB-C"}]);
+CAT.ram=[];[["DDR3L",[4,8]],["DDR4",[8,16,32]],["DDR5",[8,16,32]]].forEach(function(a){a[1].forEach(function(g){CAT.ram.push({n:"Memoria RAM "+g+" GB "+a[0]+" (SODIMM)",t:a[0],s:""})})});
+CAT.ssd=[];[["SSD NVMe M.2","nvme"],["SSD M.2 SATA","m2sata"],["SSD SATA 2,5 pulgadas","sata25"]].forEach(function(a){["256 GB","500 GB","1 TB"].forEach(function(g){CAT.ssd.push({n:a[0]+" "+g,t:a[1],s:""})})});
+var YT={old:["DDR3L"],mid:["DDR4"],"new":["DDR4","DDR5"]},YN={old:"de antes de 2016",mid:"de entre 2016 y 2022","new":"de 2022 en adelante"};
+function check(){
+var F=[],s=SEL,P=LP;function add(l,p,t,x){F.push({l:l,p:p,t:t,x:x})}
+if(s.scr){
+ if(!P.scr)add("info",["scr"],"Falta el tamaño de tu pantalla","Elige en el cuadro Tu laptop de qué tamaño es tu pantalla para poder compararla.");
+ else if(+P.scr!==s.scr.sz)add("bad",["scr"],"La pantalla no es del tamaño de tu laptop","Tu laptop tiene pantalla de "+fm(P.scr)+" pulgadas y elegiste una de "+fm(s.scr.sz)+". Tiene que ser del mismo tamaño o no cabe.");
+ else add("info",["scr"],"El tamaño coincide, pero falta revisar el conector","Compara el código de tu pantalla actual (viene en una etiqueta en la parte de atrás) y el tipo de conector (por ejemplo, 30 o 40 pines) con los del vendedor. La resolución también debe ser la misma.")}
+if(s.kb)add("info",["kb"],"El teclado debe ser de tu modelo exacto",s.kb.d==="luz"?"Un teclado con luz solo encaja si tu laptop ya trae luz en el teclado. Además, mira el código del teclado de tu modelo en la etiqueta o en la página del fabricante.":"La distribución (español o inglés) solo cambia las letras de las teclas. Lo que debe coincidir es el modelo de tu laptop: mira el código del teclado en la etiqueta o en la página del fabricante.");
+if(s.bat){
+ if(s.bat.d==="orig")add("info",["bat"],"Es la opción más segura","Aun así, el código debe coincidir con el de tu laptop. Lo encuentras en la etiqueta de abajo o en la misma batería.");
+ else add("warn",["bat"],"Revisa tres datos antes de comprarla","El código de modelo, el voltaje (V) y el número de celdas deben ser iguales a los de tu batería. Busca vendedores con buena reputación y garantía.")}
+if(s.chg){var c=s.chg;
+ if(!P.chg)add("info",["chg"],"Falta saber los vatios de tu cargador","Mira la etiqueta de tu cargador original: multiplica voltios por amperios (por ejemplo, 19 V × 3,42 A = 65 W) y elígelo en el cuadro Tu laptop.");
+ else if(c.w<+P.chg)add("bad",["chg"],"El cargador se queda corto","Tu cargador original es de "+P.chg+" W y este es de "+c.w+" W. Con menos vatios la laptop puede cargar muy lento, apagarse o no cargar.");
+ else add("ok",["chg"],c.w===+P.chg?"Los vatios del cargador coinciden":"Tiene más vatios que el original, y está bien","La laptop toma solo la energía que necesita. Falta confirmar que el voltaje (V) y el conector sean iguales a los del cargador original.");
+ if(c.usbc)add("info",["chg"],"Un cargador USB-C solo sirve si tu laptop carga por USB-C","Si tu cargador original tiene un conector redondo, este no es compatible.")}
+if(s.ram){var r=s.ram;
+ if(!P.year)add("warn",["ram"],"Falta saber el año de tu laptop","El tipo de memoria depende de la edad de la laptop (DDR3L, DDR4 o DDR5). Elige el año aproximado en el cuadro Tu laptop o revisa la ficha técnica de tu modelo.");
+ else if(YT[P.year].indexOf(r.t)<0)add("bad",["ram"],"La memoria no es del tipo de tu laptop","Una laptop "+YN[P.year]+" usa "+YT[P.year].join(" o ")+" y elegiste "+r.t+". No son intercambiables: elige "+YT[P.year].join(" o ")+".");
+ else if(P.year==="new")add("warn",["ram"],"Confirma si tu laptop usa DDR4 o DDR5","Las laptops de 2022 en adelante usan una u otra según el modelo. Revisa cuál es la tuya.");
+ else add("ok",["ram"],"El tipo de memoria encaja","Una laptop "+YN[P.year]+" usa "+r.t+". Revisa también que la RAM de tu laptop no venga soldada: en las muy delgadas no se puede cambiar.")}
+if(s.ssd){var t=s.ssd.t,dk=P.disk;
+ if(!dk)add("warn",["ssd"],"Falta saber qué disco trae tu laptop","Elige en el cuadro Tu laptop si usa un disco de 2,5 pulgadas o una tira M.2.");
+ else if(t==="sata25"&&dk==="sata25")add("ok",["ssd"],"El SSD encaja","Es el formato de tu laptop. Es la mejora más fácil y económica.");
+ else if(t==="sata25")add("warn",["ssd"],"Confirma que tu laptop tenga espacio de 2,5 pulgadas","Tu laptop usa una tira M.2 y casi nunca trae espacio para un disco de 2,5 pulgadas. Revisa el manual antes de comprar.");
+ else if(dk==="sata25")add("bad",["ssd"],"Tu laptop no tiene ranura M.2","Tu laptop usa un disco de 2,5 pulgadas, así que un SSD M.2 no se puede instalar. Elige un SSD SATA de 2,5 pulgadas.");
+ else if(t==="nvme"&&dk==="m2sata")add("bad",["ssd"],"Tu ranura M.2 solo admite SATA","Un SSD NVMe puede no funcionar en esa ranura. Elige un SSD M.2 SATA.");
+ else if(t==="m2sata"&&dk==="nvme")add("warn",["ssd"],"Casi siempre funciona","La mayoría de las ranuras NVMe también aceptan M.2 SATA, pero no todas. Confírmalo en el manual.");
+ else add("ok",["ssd"],"El SSD encaja","Tu laptop tiene la ranura M.2 que necesita este SSD.")}
+return F}
+var nrmL=function(t){return norm(t).replace(/[^a-z0-9]+/g," ").trim()};
+function pRamL(t){var n=nrmL(t),m=n.match(/ddr\s*([345])/);if(!m)return null;var g=n.match(/(\d{1,3})\s*gb/),ty=m[1]==="3"?"DDR3L":"DDR"+m[1];return{n:"Memoria RAM "+(g?g[1]+" GB ":"")+ty+" (otro modelo)",t:ty,s:""}}
+function pSsdL(t){var n=nrmL(t),ty=null,sz=(n.match(/(\d{3,4})\s*gb/)||[])[1],tb=(n.match(/(\d)\s*tb/)||[])[1],lab=sz?sz+" GB":(tb?tb+" TB":"");
+ if(/nvme|pcie/.test(n))ty="nvme";else if(/m\s?2/.test(n)&&/sata/.test(n))ty="m2sata";else if(/sata|2 5|hdd|ssd/.test(n)&&!/m\s?2/.test(n))ty="sata25";else if(/m\s?2/.test(n))ty="nvme";
+ if(!ty)return null;return{n:{nvme:"SSD NVMe M.2",m2sata:"SSD M.2 SATA",sata25:"SSD SATA 2,5 pulgadas"}[ty]+(lab?" "+lab:"")+" (otro modelo)",t:ty,s:""}}
+function pChgL(t){var n=nrmL(t),m=n.match(/(\d{2,3})\s*w\b/)||n.match(/\b(\d{2,3})\b/);if(!m||+m[1]<20||+m[1]>330)return null;return{n:"Cargador de "+m[1]+" W (otro modelo)",w:+m[1],usbc:/usb c|usbc|type c/.test(n)?1:0,s:""}}
+function pScrL(t){var n=nrmL(t),m=n.match(/\b(1[0-8])(?:\s(\d))?\b/);if(!m)return null;var z=parseFloat(m[1]+(m[2]?"."+m[2]:""));return{n:'Pantalla de '+fm(z)+'" (otro modelo)',sz:z,rs:"",s:""}}
+function pKbL(t){var n=nrmL(t);return n.length<3?null:{n:"Teclado: "+t.trim().slice(0,30),d:/luz|retro/.test(n)?"luz":(/ingl|\bus\b/.test(n)?"en":"es"),s:""}}
+function pBatL(t){var n=nrmL(t);return n.length<3?null:{n:"Batería: "+t.trim().slice(0,30),d:/original/.test(n)?"orig":"comp",s:""}}
+var C=mkCompat({list:"lcList",out:"lcOut",svg:"lapsvg",clr:"lcClr",kinds:KL,cat:CAT,sel:SEL,check:check,parse:{scr:pScrL,kb:pKbL,bat:pBatL,chg:pChgL,ram:pRamL,ssd:pSsdL},ph:{scr:"15,6 Full HD",kb:"español",bat:"original",chg:"65",ram:"16 GB DDR4",ssd:"NVMe 500"},m1:"Cuéntanos un poco de tu laptop en el cuadro de arriba y elige las piezas que quieres revisar en los menús. No hace falta completarlos todos: por ejemplo, puedes revisar solo la memoria RAM.",m2:"Elige una pieza para revisarla.",vi:"Revisa los datos que faltan para poder comparar"});
+[["lcYear","year"],["lcDisk","disk"],["lcScr","scr"],["lcChg","chg"]].forEach(function(a){document.getElementById(a[0]).onchange=function(){LP[a[1]]=this.value;C.update()}});
+})();
+
+/* ---------- Recuadro de sugerencia ---------- */
+(function(){
+var pop=document.getElementById("pop"),c1=document.getElementById("compat"),c2=document.getElementById("compatL"),vis={},gone=false,seen=false;
+function show(){pop.classList.toggle("off",gone||seen)}
+document.getElementById("popX").onclick=function(){gone=true;show()};
+document.getElementById("popGo").onclick=function(){gone=true;show();(MODE==="lap"?c2:c1).scrollIntoView({behavior:"smooth"})};
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});seen=Object.keys(vis).some(function(k){return vis[k]});show()},{threshold:.15});io.observe(c1);io.observe(c2)}
+})();
+
+/* ---------- Menú de las tres rayitas ---------- */
+(function(){
+var b=document.getElementById("burger"),m=document.getElementById("menu");
+function close(){m.hidden=true;b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Abrir menú")}
+b.onclick=function(){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};
+document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){close();b.focus()}});
+document.getElementById("theme").addEventListener("click",close);document.getElementById("miMode").addEventListener("click",close);
+document.getElementById("miCompat").onclick=function(){close();document.getElementById(MODE==="lap"?"compatL":"compat").scrollIntoView({behavior:"smooth"})};
+document.getElementById("miUsado").onclick=function(){close();document.getElementById("usado").scrollIntoView({behavior:"smooth"})};
+})();
+
+/* ---------- Cambio entre componentes y laptops ---------- */
+(function(){
+var h1=document.querySelector("h1"),bn=document.querySelector(".banner p"),pcBn=bn.textContent,comp=document.getElementById("compat"),compL=document.getElementById("compatL"),popTxt=document.getElementById("popTxt"),POPP=popTxt.innerHTML,pop=document.getElementById("pop"),mc=document.getElementById("miCompat"),lbl=document.getElementById("miModeLbl"),ic=document.getElementById("miModeIc");
+var SV='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var LAPI=SV+'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2 19h20"/></svg>',PCI=SV+'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg>';
+var POPL="<b>¿No sabes si la pieza que elegiste, o piensas elegir, es compatible con tu laptop?</b> Tranquilo: usa nuestra opción de Compatibilidad para revisarlo.";
+function setMode(m){
+ MODE=m;TILES=m==="lap"?TILES_LAP:TILES_PC;buildTiles();
+ var lp=m==="lap";
+ h1.textContent=lp?"Buscador de laptops":"Buscador de componentes";document.title=h1.textContent;
+ bn.textContent=lp?"¿Vas a comprar o reparar una laptop? Tranquilo, nadie nace sabiendo. Elige qué necesitas y te explico en palabras simples qué mirar, qué nivel es cada opción y qué tener en cuenta antes de buscarla en las tiendas.":pcBn;
+ comp.hidden=lp;compL.hidden=!lp;popTxt.innerHTML=lp?POPL:POPP;
+ lbl.textContent=lp?"Buscar componentes de PC":"Buscar laptops";ic.innerHTML=lp?PCI:LAPI;
+ scrollTo({top:0,behavior:"smooth"})}
+ic.innerHTML=LAPI;
+document.getElementById("miMode").addEventListener("click",function(){setMode(MODE==="pc"?"lap":"pc")});
+})();
+
+/* ---------- Aviso de enlaces que fallan ---------- */
+(function(){
+var b=document.getElementById("reportBtn"),msg=document.getElementById("reportMsg"),ta=document.getElementById("reportTxt");
+b.onclick=function(){
+ var est=document.querySelector("input[name=est]:checked"),ts=[].slice.call(document.querySelectorAll("#stores input:checked")).map(function(i){return i.parentNode.textContent.trim()}),T=TILES[cur];
+ var body="¿Qué falló? (cuéntanos qué enlace o qué dato estaba mal)\n\n\nDatos para encontrarlo más rápido:\n- Modo: "+(MODE==="lap"?"Laptops":"Componentes de PC")+"\n- País: "+COUNTRIES[+document.getElementById("pais").value][0]+"\n- Lo que estaba mirando: "+(T?T.t+(T.v?" ("+T.v+")":""):"ninguno")+"\n- Estado: "+(est?est.parentNode.textContent.trim():"")+"\n- Tiendas marcadas: "+ts.join(", ")+"\n- Navegador: "+navigator.userAgent;
+ if(REPO){window.open("https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent("Enlace o dato que falla")+"&body="+encodeURIComponent(body),"_blank","noopener");msg.textContent="Se abrió GitHub con el reporte listo.";ta.hidden=true}
+ else{ta.value=body;ta.hidden=false;ta.select();try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).catch(function(){})}catch(e){}msg.textContent="Copia estos datos y envíaselos a quien mantiene la página."}};
+})();
+document.querySelectorAll("input[name=est]").forEach(function(r){r.addEventListener("change",function(){document.getElementById("usedHint").hidden=document.querySelector("input[name=est]:checked").value!=="used"})});
+
+/* ---------- Enlace de configuración: solo piezas, sin datos de la lista ---------- */
+(function(){
+var FIELDS={cpu:["n","p","g","i","m"],gpu:["n","w","arc"],mb:["n","c","p","m","m2"],psu:["n","w"],ram:["n","t"],ssd:["n","t"]};
+var SOCKETS=["LGA1700","LGA1200","LGA1151","LGA1151v1","AM4","AM5","LGA1851"];
+var MEM=["DDR4","DDR5","DDR4/DDR5"],CHIP=["A320","B350","X370","B450","X470","A520","B550","X570","A620","B650","X670","B850","X870","H610","B660","H670","Z690","B760","H770","Z790","H410","B460","H470","Z490","H510","B560","H570","Z590","H310","B360","B365","H370","Z370","Z390","H110","B150","H170","Z170","B250","H270","Z270","B860","H810","Z890"];
+var status=document.getElementById("shareStatus"),area=document.getElementById("shareLink");
+function isObject(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+function exactKeys(x,keys){var got=Object.keys(x).sort(),want=keys.slice().sort();return got.length===want.length&&got.every(function(k,i){return k===want[i]})}
+function safeName(n){return typeof n==="string"&&n.length>0&&n.length<=100&&/[A-Za-z0-9]/.test(n)&&/^[A-Za-z0-9À-ÿ .,+()/_-]+$/.test(n)&&!/@|https?:|www\./i.test(n)}
+function int(n,min,max){return typeof n==="number"&&isFinite(n)&&Math.floor(n)===n&&n>=min&&n<=max}
+function validatePart(k,x){
+ if(!isObject(x)||!exactKeys(x,FIELDS[k])||!safeName(x.n))return false;
+ if(k==="cpu")return SOCKETS.indexOf(x.p)>-1&&int(x.g,3,15)&&(x.i===0||x.i===1)&&MEM.indexOf(x.m)>-1;
+ if(k==="gpu")return (x.w===null||int(x.w,200,2000))&&(x.arc===0||x.arc===1);
+ if(k==="mb")return CHIP.indexOf(x.c)>-1&&SOCKETS.indexOf(x.p)>-1&&MEM.indexOf(x.m)>-1&&(x.m2===0||x.m2===1);
+ if(k==="psu")return int(x.w,200,2000);
+ if(k==="ram")return ["DDR3L","DDR4","DDR5"].indexOf(x.t)>-1;
+ return ["NVMe","SATA","nvme","m2sata","sata25"].indexOf(x.t)>-1
+}
+function pack(){
+ var selected=COMPAT.getSelection(),parts={},keys=Object.keys(selected);
+ keys.forEach(function(k){if(!FIELDS[k])throw new Error("Tipo de pieza no permitido");var x=selected[k],part={};FIELDS[k].forEach(function(f){part[f]=x[f]});if(!validatePart(k,part))throw new Error("No se pudo validar la pieza "+k);parts[k]=part});
+ if(!keys.length)throw new Error("Elige al menos una pieza antes de compartir.");
+ return{v:1,p:parts}
+}
+function validatePayload(payload){
+ if(!isObject(payload)||!exactKeys(payload,["v","p"])||payload.v!==1||!isObject(payload.p))return null;
+ var allowed=Object.keys(FIELDS),parts={};
+ if(!Object.keys(payload.p).length||Object.keys(payload.p).some(function(k){return allowed.indexOf(k)<0}))return null;
+ Object.keys(payload.p).forEach(function(k){var x=payload.p[k];if(!validatePart(k,x))throw new Error("Datos de pieza no válidos");var clean={};FIELDS[k].forEach(function(f){clean[f]=x[f]});clean.s="";parts[k]=clean});
+ return parts
+}
+function encode(payload){return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decode(text){var b=text.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}
+function applyHash(){
+ if(location.hash.indexOf("#pc=")!==0)return;
+ try{var code=location.hash.slice(4);if(!code||code.length>4096)throw new Error("Enlace demasiado largo");var parts=validatePayload(decode(code));if(!parts)throw new Error("Formato no válido");COMPAT.setSelection(parts);status.textContent="Configuración compartida cargada. Revisa las fichas exactas antes de comprar."}
+ catch(e){status.textContent="El enlace no es válido o está incompleto. No se aplicaron sus datos."}
+}
+document.getElementById("shareBuild").onclick=function(){
+ try{
+  var link=location.href.split(/[?#]/)[0]+"#pc="+encode(pack()),confirmed=validatePayload(decode(link.slice(link.indexOf("#pc=")+4)));
+  if(!confirmed||link.length>4096)throw new Error("El enlace resultó demasiado largo o no se pudo validar");
+  area.value=link;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(function(){status.textContent="Enlace copiado. Solo contiene las piezas elegidas."},function(){status.textContent="Enlace listo. Cópialo del cuadro; solo contiene las piezas elegidas."});
+  else status.textContent="Enlace listo. Cópialo del cuadro; solo contiene las piezas elegidas."
+ }catch(e){status.textContent=e.message||"No se pudo crear el enlace."}
+};
+applyHash()
+})();
+
+</script>
+</body>
+</html>
