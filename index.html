@@ -7,10 +7,16 @@
 <style>
 :root{--bg:hsl(225 60% 98%);--card:hsl(0 0% 100%);--ink:hsl(228 28% 17%);--mute:hsl(228 12% 38%);--line:hsl(228 30% 88%);--hover:hsl(228 40% 94%);
 --a-s:36%;--a-l:31%;--t-s:42%;--t1-l:96.5%;--t2-l:93%;--e-s:28%;--e-l:87%;
---ga:hsl(220 32% 36%);--gb:hsl(290 26% 42%);--bg1:hsl(270 45% 96.5%);--bg2:hsl(190 45% 95.5%);--shadow:0 6px 20px hsl(228 40% 50% / .09);color-scheme:light}
+--ga:hsl(220 32% 36%);--gb:hsl(290 26% 42%);--bg1:hsl(270 45% 96.5%);--bg2:hsl(190 45% 95.5%);--shadow:0 6px 20px hsl(228 40% 50% / .09);
+--diag-case:hsl(225 26% 94%);--diag-case-border:hsl(225 16% 58%);--diag-case-inner:hsl(225 15% 76%);--diag-case-divider:hsl(225 14% 68%);--diag-case-foot:hsl(225 18% 68%);--diag-case-detail:hsl(225 18% 83%);--diag-case-detail-border:hsl(225 16% 57%);--diag-screen-bezel:hsl(225 17% 75%);
+--diag-label:hsl(228 12% 38%);--diag-inner:hsl(225 26% 95%);--diag-inner-border:hsl(225 16% 60%);--diag-board:hsl(160 36% 91%);--diag-board-border:hsl(160 35% 43%);--diag-board-detail:hsl(160 22% 79%);--diag-board-text:hsl(160 46% 26%);--diag-board-line:hsl(160 18% 48%);--diag-board-trace:hsl(160 40% 38%);--diag-fan:hsl(225 15% 79%);--diag-fan-line:hsl(225 14% 52%);
+--diag-accent-ram:hsl(338 55% 36%);--diag-accent-ssd:hsl(190 63% 30%);--diag-accent-bat:hsl(120 42% 28%);color-scheme:light}
 :root[data-theme="dark"]{--bg:hsl(232 22% 8%);--card:hsl(232 18% 12%);--ink:hsl(220 25% 92%);--mute:hsl(222 12% 68%);--line:hsl(232 16% 22%);--hover:hsl(232 16% 17%);
 --a-s:50%;--a-l:76%;--t-s:16%;--t1-l:13.5%;--t2-l:17%;--e-s:20%;--e-l:27%;
---ga:hsl(205 50% 76%);--gb:hsl(310 38% 78%);--bg1:hsl(265 22% 11%);--bg2:hsl(200 22% 10%);--shadow:0 6px 24px #0007;color-scheme:dark}
+--ga:hsl(205 50% 76%);--gb:hsl(310 38% 78%);--bg1:hsl(265 22% 11%);--bg2:hsl(200 22% 10%);--shadow:0 6px 24px #0007;
+--diag-case:hsl(232 18% 11%);--diag-case-border:hsl(232 16% 32%);--diag-case-inner:hsl(232 16% 18%);--diag-case-divider:hsl(232 16% 30%);--diag-case-foot:hsl(232 16% 24%);--diag-case-detail:hsl(232 16% 22%);--diag-case-detail-border:hsl(232 16% 40%);--diag-screen-bezel:hsl(232 16% 20%);
+--diag-label:hsl(222 12% 62%);--diag-inner:hsl(232 18% 13%);--diag-inner-border:hsl(232 16% 34%);--diag-board:hsl(160 32% 17%);--diag-board-border:hsl(160 70% 76%);--diag-board-detail:hsl(160 25% 11%);--diag-board-text:hsl(160 70% 76%);--diag-board-line:hsl(232 16% 40%);--diag-board-trace:hsl(160 40% 32%);--diag-fan:hsl(232 16% 20%);--diag-fan-line:hsl(232 16% 40%);
+--diag-accent-ram:hsl(338 70% 76%);--diag-accent-ssd:hsl(190 70% 76%);--diag-accent-bat:hsl(120 70% 76%);color-scheme:dark}
 /* Cada familia de color: --h es el tono; el resto se calcula según el tema */
 .k{--acc:hsl(var(--h) var(--a-s) var(--a-l));--tint:hsl(var(--h) var(--t-s) var(--t1-l));--tint2:hsl(var(--h) var(--t-s) var(--t2-l));--edge:hsl(var(--h) var(--e-s) var(--e-l))}
 .k-main{--h:250}.k-info{--h:262}.k-pais{--h:140}.k-est{--h:48}.k-tie{--h:305}
@@ -88,6 +94,9 @@ section+section{margin-top:22px}
 .cbp li{padding:8px 10px;border-radius:10px;cursor:pointer;font-size:.93rem}
 .cbp li small{display:block;color:var(--mute);font-size:.78rem}
 .cbp li.act,.cbp li:hover{background:var(--tint2)}
+.csearch{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.csearch .note{font-size:.84rem;margin:0 0 6px}
+.csearch .lk{max-height:100px;overflow:auto}
 .clr{border:1px solid var(--edge);background:none;color:var(--mute);border-radius:999px;padding:4px 14px;margin-top:10px;font:inherit;cursor:pointer}
 .clr:hover{color:var(--ink);border-color:var(--acc)}
 .fd{display:flex;gap:10px;border:1px solid var(--edge);background:var(--tint);border-radius:16px;padding:10px 14px;margin-top:10px}
@@ -199,13 +208,13 @@ section+section{margin-top:22px}
 <div class="cmp">
 <div class="cmp-img k k-info">
 <svg id="pcsvg" xmlns="http://www.w3.org/2000/svg" viewBox="28 28 584 596" role="img" aria-label="Esquema de un PC con sus seis componentes numerados" font-family="Segoe UI, system-ui, Arial, sans-serif">
-<rect x="90" y="600" width="70" height="12" rx="4" fill="hsl(232 16% 24%)"/><rect x="480" y="600" width="70" height="12" rx="4" fill="hsl(232 16% 24%)"/>
-<rect x="40" y="40" width="560" height="560" rx="20" fill="hsl(232 18% 11%)" stroke="hsl(232 16% 32%)" stroke-width="3"/><rect x="50" y="50" width="540" height="540" rx="14" fill="none" stroke="hsl(232 16% 18%)" stroke-width="2"/><path d="M50 503H590" stroke="hsl(232 16% 30%)" stroke-width="3"/>
+<rect x="90" y="600" width="70" height="12" rx="4" fill="var(--diag-case-foot)"/><rect x="480" y="600" width="70" height="12" rx="4" fill="var(--diag-case-foot)"/>
+<rect x="40" y="40" width="560" height="560" rx="20" fill="var(--diag-case)" stroke="var(--diag-case-border)" stroke-width="3"/><rect x="50" y="50" width="540" height="540" rx="14" fill="none" stroke="var(--diag-case-inner)" stroke-width="2"/><path d="M50 503H590" stroke="var(--diag-case-divider)" stroke-width="3"/>
 <g id="p-mb" class="part">
-<rect x="60" y="62" width="440" height="430" rx="14" fill="hsl(160 32% 17%)" stroke="hsl(160 70% 76%)" stroke-width="3"/>
-<path d="M82 120H140M82 140H120M450 100V150M470 100V150" stroke="hsl(160 40% 32%)" stroke-width="3" stroke-linecap="round" fill="none"/>
-<text x="82" y="474" font-size="16" font-weight="700" fill="hsl(160 70% 76%)" letter-spacing="1">PLACA MADRE</text>
-<rect x="70" y="400" width="420" height="10" rx="3" fill="hsl(160 25% 11%)" stroke="hsl(160 70% 76%)" stroke-width="1.5"/>
+<rect x="60" y="62" width="440" height="430" rx="14" fill="var(--diag-board)" stroke="var(--diag-board-border)" stroke-width="3"/>
+<path d="M82 120H140M82 140H120M450 100V150M470 100V150" stroke="var(--diag-board-trace)" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="82" y="474" font-size="16" font-weight="700" fill="var(--diag-board-text)" letter-spacing="1">PLACA MADRE</text>
+<rect x="70" y="400" width="420" height="10" rx="3" fill="var(--diag-board-detail)" stroke="var(--diag-board-border)" stroke-width="1.5"/>
 <circle cx="82" cy="84" r="14" fill="hsl(160 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="82" y="85" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">3</text>
 </g>
 <g id="p-cpu" class="part">
@@ -277,17 +286,17 @@ section+section{margin-top:22px}
 <svg id="lapsvg" xmlns="http://www.w3.org/2000/svg" viewBox="4 4 692 732" role="img" aria-label="Esquema de una laptop con sus seis piezas numeradas" font-family="Segoe UI, system-ui, Arial, sans-serif">
 
 
-<rect x="10" y="10" width="680" height="720" rx="22" fill="hsl(232 18% 11%)" stroke="hsl(232 16% 32%)" stroke-width="3"/>
-<text x="350" y="34" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(222 12% 62%)" letter-spacing="2">POR FUERA</text>
+<rect x="10" y="10" width="680" height="720" rx="22" fill="var(--diag-case)" stroke="var(--diag-case-border)" stroke-width="3"/>
+<text x="350" y="34" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="var(--diag-label)" letter-spacing="2">POR FUERA</text>
 <g id="p-scr" class="part">
-<rect x="130" y="48" width="360" height="215" rx="12" fill="hsl(232 16% 20%)" stroke="hsl(232 16% 40%)" stroke-width="3"/>
+<rect x="130" y="48" width="360" height="215" rx="12" fill="var(--diag-screen-bezel)" stroke="var(--diag-case-detail-border)" stroke-width="3"/>
 <rect x="145" y="61" width="330" height="189" rx="5" fill="hsl(272 50% 36%)" stroke="hsl(272 70% 76%)" stroke-width="2.5"/>
 <rect x="160" y="76" width="130" height="14" rx="3" fill="hsl(272 50% 52%)"/><rect x="160" y="100" width="300" height="8" rx="3" fill="hsl(272 50% 48%)" opacity=".7"/><rect x="160" y="116" width="240" height="8" rx="3" fill="hsl(272 50% 48%)" opacity=".7"/>
 <text x="310" y="185" text-anchor="middle" dominant-baseline="central" font-size="27.5" font-weight="700" fill="#fff" >PANTALLA</text>
 <circle cx="130" cy="48" r="14" fill="hsl(272 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="130" y="49" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">1</text>
 </g>
-<rect x="300" y="263" width="60" height="7" rx="2" fill="hsl(232 16% 30%)"/>
-<rect x="90" y="270" width="440" height="110" rx="12" fill="hsl(232 16% 22%)" stroke="hsl(232 16% 40%)" stroke-width="3"/>
+<rect x="300" y="263" width="60" height="7" rx="2" fill="var(--diag-case-divider)"/>
+<rect x="90" y="270" width="440" height="110" rx="12" fill="var(--diag-case-detail)" stroke="var(--diag-case-detail-border)" stroke-width="3"/>
 <g id="p-kb" class="part">
 <rect x="112" y="280" width="396" height="70" rx="6" fill="hsl(215 50% 30%)" stroke="hsl(215 70% 76%)" stroke-width="2.5"/>
 <rect x="128" y="286" width="24" height="10" rx="2" fill="hsl(215 50% 52%)"/>
@@ -349,7 +358,7 @@ section+section{margin-top:22px}
 <text x="310" y="341" text-anchor="middle" dominant-baseline="central" font-size="13.8" font-weight="700" fill="#fff" >TECLADO</text>
 <circle cx="112" cy="280" r="14" fill="hsl(215 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="112" y="281" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">2</text>
 </g>
-<rect x="270" y="357" width="100" height="16" rx="4" fill="hsl(232 16% 28%)" stroke="hsl(232 16% 40%)" stroke-width="1.5"/>
+<rect x="270" y="357" width="100" height="16" rx="4" fill="var(--diag-case-divider)" stroke="var(--diag-case-detail-border)" stroke-width="1.5"/>
 <g id="p-chg" class="part">
 <rect x="526" y="310" width="10" height="22" rx="2" fill="hsl(32 60% 44%)" stroke="hsl(32 70% 76%)" stroke-width="1.5"/>
 <path d="M536 321H578" fill="none" stroke="hsl(32 70% 76%)" stroke-width="4" stroke-linecap="round"/>
@@ -358,15 +367,15 @@ section+section{margin-top:22px}
 <text x="618" y="321" text-anchor="middle" dominant-baseline="central" font-size="13.1" font-weight="700" fill="#fff" >CARGADOR</text>
 <circle cx="578" cy="294" r="14" fill="hsl(32 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="578" y="295" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">4</text>
 </g>
-<path d="M40 396H660" stroke="hsl(232 16% 28%)" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="350" y="416" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(222 12% 62%)" letter-spacing="2">POR DENTRO (vista desde abajo)</text>
-<rect x="90" y="432" width="440" height="284" rx="18" fill="hsl(232 18% 13%)" stroke="hsl(232 16% 34%)" stroke-width="3"/>
-<rect x="106" y="448" width="408" height="130" rx="10" fill="hsl(160 32% 17%)" stroke="hsl(160 70% 76%)" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="126" y="466" width="56" height="56" rx="6" fill="hsl(160 38% 27%)" stroke="hsl(160 70% 76%)" stroke-width="2"/>
-<text x="154" y="494" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="hsl(160 70% 76%)" >CPU</text>
-<path d="M182 494H214" stroke="hsl(232 16% 40%)" stroke-width="5" stroke-linecap="round"/>
-<circle cx="240" cy="494" r="26" fill="hsl(232 16% 20%)" stroke="hsl(232 16% 40%)" stroke-width="2.5"/><path d="M240 474V514M220 494H260M226 480L254 508M254 480L226 508" stroke="hsl(232 16% 40%)" stroke-width="2" stroke-linecap="round"/><circle cx="240" cy="494" r="4" fill="hsl(232 16% 40%)"/>
-<text x="126" y="566" text-anchor="start" dominant-baseline="central" font-size="13.1" font-weight="700" fill="hsl(160 70% 76%)" >Placa madre y procesador: vienen soldados</text>
+<path d="M40 396H660" stroke="var(--diag-case-divider)" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="350" y="416" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="var(--diag-label)" letter-spacing="2">POR DENTRO (vista desde abajo)</text>
+<rect x="90" y="432" width="440" height="284" rx="18" fill="var(--diag-inner)" stroke="var(--diag-inner-border)" stroke-width="3"/>
+<rect x="106" y="448" width="408" height="130" rx="10" fill="var(--diag-board)" stroke="var(--diag-board-border)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="126" y="466" width="56" height="56" rx="6" fill="var(--diag-board-detail)" stroke="var(--diag-board-border)" stroke-width="2"/>
+<text x="154" y="494" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="var(--diag-board-text)" >CPU</text>
+<path d="M182 494H214" stroke="var(--diag-board-line)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="240" cy="494" r="26" fill="var(--diag-fan)" stroke="var(--diag-fan-line)" stroke-width="2.5"/><path d="M240 474V514M220 494H260M226 480L254 508M254 480L226 508" stroke="var(--diag-fan-line)" stroke-width="2" stroke-linecap="round"/><circle cx="240" cy="494" r="4" fill="var(--diag-fan-line)"/>
+<text x="126" y="566" text-anchor="start" dominant-baseline="central" font-size="13.1" font-weight="700" fill="var(--diag-board-text)" >Placa madre y procesador: vienen soldados</text>
 <g id="p-ram" class="part">
 <rect x="296" y="464" width="196" height="24" rx="3" fill="hsl(338 55% 44%)" stroke="hsl(338 70% 76%)" stroke-width="2"/>
 <rect x="312" y="468" width="34" height="16" rx="2" fill="hsl(338 45% 24%)" stroke="hsl(338 70% 76%)" stroke-width="1"/>
@@ -388,7 +397,7 @@ section+section{margin-top:22px}
 <text x="466" y="538" text-anchor="middle" dominant-baseline="central" font-size="13.8" font-weight="700" fill="#fff" >SSD</text>
 <circle cx="296" cy="526" r="14" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="296" y="527" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">6</text>
 </g>
-<path d="M450 646C486 646 484 610 484 578" fill="none" stroke="hsl(232 16% 40%)" stroke-width="4" stroke-linecap="round"/>
+<path d="M450 646C486 646 484 610 484 578" fill="none" stroke="var(--diag-board-line)" stroke-width="4" stroke-linecap="round"/>
 <g id="p-bat" class="part">
 <rect x="106" y="598" width="336" height="102" rx="10" fill="hsl(120 45% 30%)" stroke="hsl(120 70% 76%)" stroke-width="3"/><rect x="442" y="634" width="10" height="30" rx="2" fill="hsl(120 70% 76%)"/>
 <rect x="120" y="610" width="96" height="78" rx="6" fill="hsl(120 45% 38%)" stroke="hsl(120 70% 76%)" stroke-width="1.5"/>
@@ -397,10 +406,10 @@ section+section{margin-top:22px}
 <text x="274" y="649" text-anchor="middle" dominant-baseline="central" font-size="22.5" font-weight="700" fill="#fff" stroke="hsl(120 40% 14%)" stroke-width="4" paint-order="stroke">BATERÍA</text>
 <circle cx="106" cy="598" r="14" fill="hsl(120 55% 42%)" stroke="#fff" stroke-width="2.5"/><text x="106" y="599" text-anchor="middle" dominant-baseline="central" font-size="18.8" font-weight="700" fill="#fff">3</text>
 </g>
-<path d="M492 476H548" stroke="hsl(338 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="476" r="11" fill="hsl(338 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="477" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">5</text><text x="584" y="476" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(338 70% 76%)">Memoria RAM</text>
-<path d="M492 538H548" stroke="hsl(190 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="538" r="11" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="539" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">6</text><text x="584" y="538" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(190 70% 76%)">SSD</text>
-<path d="M452 649H548" stroke="hsl(120 70% 76%)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><circle cx="566" cy="649" r="11" fill="hsl(120 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="650" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">3</text><text x="584" y="649" dominant-baseline="central" font-size="16.2" font-weight="700" fill="hsl(120 70% 76%)">Batería</text>
-<text x="680" y="722" text-anchor="end" dominant-baseline="central" font-size="13.1" font-weight="700" fill="hsl(222 12% 62%)" >Esquema de una laptop</text>
+<path d="M492 476H548" stroke="var(--diag-accent-ram)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".85"/><circle cx="566" cy="476" r="11" fill="hsl(338 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="477" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">5</text><text x="584" y="476" dominant-baseline="central" font-size="16.2" font-weight="700" fill="var(--diag-accent-ram)">Memoria RAM</text>
+<path d="M492 538H548" stroke="var(--diag-accent-ssd)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".85"/><circle cx="566" cy="538" r="11" fill="hsl(190 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="539" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">6</text><text x="584" y="538" dominant-baseline="central" font-size="16.2" font-weight="700" fill="var(--diag-accent-ssd)">SSD</text>
+<path d="M452 649H548" stroke="var(--diag-accent-bat)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".85"/><circle cx="566" cy="649" r="11" fill="hsl(120 55% 42%)" stroke="#fff" stroke-width="2"/><text x="566" y="650" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="700" fill="#fff">3</text><text x="584" y="649" dominant-baseline="central" font-size="16.2" font-weight="700" fill="var(--diag-accent-bat)">Batería</text>
+<text x="680" y="722" text-anchor="end" dominant-baseline="central" font-size="13.1" font-weight="700" fill="var(--diag-label)" >Esquema de una laptop</text>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxYWRhMThkYS03NDg2LTQ5ZGYtODk3ZS1lYTVmM2FkMzdlYmIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaE4N30E5aPHpTNKjHDk3yxIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2NGIxZjdmYS02NDQ5LTQ0ZTctYmM2OC0wYzVhZGI3M2Y5MzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJBvHeX6YvSibP0niQkbMVwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXTiMjY6J1HsGUl02wBV/ZqiMhQ41CwUGEtdeZekLmiakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFXqnxAXPHk0V0osK0rUTsgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMoiU9rNG4Vo3iS2N+WKq9WII8T3oIpUkfRbV0+W2n6jZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTbMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFhZGExOGRhLTc0ODYtNDlkZi04OTdlLWVhNWYzYWQzN2ViYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM2MzU0NjI0LWQ1MTQtNGFkYS1hYTA0LTJjNDkzNDk1OGVlNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBdOIyNjonUewZSXTbAFX9mqIyFDjULBQYS115l6QuaJqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggb3DsCmr7nyOXq7nlWutY7dkko7JJ5hEIEevQdHXb3w+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggN6yA0WDG+o12u2Hnem4QVu9+tznH7JvpKWUdXT4udIh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFY1Emseth5ZD3GToCtaJd0c7pXCWwwDgJ8aZzp/BrgckN/23FIBhuS41pFdQYPvAQZSfMqAYYCJx5Vxl/nL1+o=</c2pa:manifest></metadata></svg>
 </div>
 <div>
@@ -671,7 +680,7 @@ if(id==="ebay"){var f=est==="used"?"&LH_ItemCondition=3000":(est==="new"?"&LH_It
  return "https://www.ebay.com/sch/i.html?_nkw="+e+"&_sop=15"+f}
 if(id==="goo")return "https://www.google.com/search?tbm=shop&gl="+cc[1]+"&hl="+(cc[1]==="br"?"pt":"es")+"&q="+e+"&tbs=p_ord:p";
 return TPL[id].replace("{e}",e)}
-var TYPE={lap:{es:"laptop",en:"laptop",pt:"notebook"},lram:{es:"memoria ram para laptop",en:"laptop ram",pt:"memória ram notebook"},lssd:{es:"ssd",en:"ssd",pt:"ssd"},rep:{es:"",en:"",pt:""},cpu:{es:"procesador",en:"processor",pt:"processador"},gpu:{es:"tarjeta de video",en:"graphics card",pt:"placa de vídeo"},mb:{es:"placa madre",en:"motherboard",pt:"placa mãe"},psu:{es:"fuente de poder",en:"power supply",pt:"fonte"},ram:{es:"memoria ram",en:"ram",pt:"memória ram"},ssd:{es:"ssd",en:"ssd",pt:"ssd"}};
+var TYPE={lap:{es:"laptop",en:"laptop",pt:"notebook"},lram:{es:"memoria ram para laptop",en:"laptop ram",pt:"memória ram notebook"},lssd:{es:"ssd",en:"ssd",pt:"ssd"},rep:{es:"",en:"",pt:""},cpu:{es:"procesador",en:"processor",pt:"processador"},gpu:{es:"tarjeta de video",en:"graphics card",pt:"placa de vídeo"},mb:{es:"placa madre",en:"motherboard",pt:"placa mãe"},psu:{es:"fuente de poder",en:"power supply",pt:"fonte"},ram:{es:"memoria ram",en:"ram",pt:"memória ram"},ssd:{es:"ssd",en:"ssd",pt:"ssd"},scr:{es:"pantalla para laptop",en:"laptop screen",pt:"tela para notebook"},kb:{es:"teclado para laptop",en:"laptop keyboard",pt:"teclado para notebook"},bat:{es:"bateria para laptop",en:"laptop battery",pt:"bateria para notebook"},chg:{es:"cargador para laptop",en:"laptop charger",pt:"carregador para notebook"}};
 TYPE.acc={es:"accesorio para PC",en:"PC accessory",pt:"acessório para PC"};
 function lang(id){if(id==="ebay"||id==="amz"||id==="newegg"||id==="ali")return"en";if(id==="tb"||((id==="ml"||id==="goo")&&cc[1]==="br"))return"pt";return"es"}
 function nm(s){return s.id==="ml"&&cc[1]==="br"?"Mercado Livre":s.name}
@@ -795,12 +804,12 @@ function renderStores(){
   var st=STORES.filter(function(x){return x.id===id})[0];
   var l=document.createElement("label"),i=document.createElement("input");
   i.type="checkbox";i.value=id;i.checked=!!ON[id];
-  i.onchange=function(){ON[id]=i.checked;search(false)};
+  i.onchange=function(){ON[id]=i.checked;search(false);refreshCompatSearches()};
   l.appendChild(i);l.appendChild(document.createTextNode(" "+nm(st)));sbox.appendChild(l)});
  document.getElementById("intl").textContent="eBay, Amazon, Newegg y AliExpress son tiendas del exterior: para recibir lo que compres ahí necesitas casillero o courier.";gloss(document.getElementById("intl"))}
-sp.onchange=function(){cc=COUNTRIES[+sp.value];renderStores();search(false)};
+sp.onchange=function(){cc=COUNTRIES[+sp.value];renderStores();search(false);refreshCompatSearches()};
 renderStores();
-document.querySelectorAll("input[name=est]").forEach(function(r){r.onchange=function(){search(false)}});
+document.querySelectorAll("input[name=est]").forEach(function(r){r.onchange=function(){search(false);refreshCompatSearches()}});
 
 function search(scroll){
 if(cur<0)return;
@@ -836,10 +845,13 @@ gloss(out);
 if(scroll)out.scrollIntoView({behavior:"smooth",block:"start"})}
 
 /* ---------- Motor reutilizable del verificador ---------- */
+var COMPAT_REFRESH=[];
+function refreshCompatSearches(){COMPAT_REFRESH.forEach(function(refresh){refresh()})}
 function mkCompat(o){
 var list=document.getElementById(o.list),outE=document.getElementById(o.out),svg=document.getElementById(o.svg),clr=document.getElementById(o.clr),KINDS=o.kinds,CAT=o.cat,SEL=o.sel,OPEN=null,RANK={bad:3,warn:2,ok:1};
 function nrm(t){return norm(t).replace(/[^a-z0-9]+/g," ").trim()}
 function closeP(){if(OPEN){OPEN.panel.hidden=true;OPEN.btn.setAttribute("aria-expanded","false");OPEN=null}}
+COMPAT_REFRESH.push(function(){if(OPEN&&OPEN.refresh)OPEN.refresh()});
 function update(){
  var any=false;
  KINDS.forEach(function(K,i){
@@ -855,9 +867,16 @@ function update(){
  Object.keys(worst).forEach(function(k){var g=svg.querySelector("#p-"+k);g.setAttribute("class","part on s-"+worst[k])});
  var has=function(l){return F.some(function(f){return f.l===l})};
  var V=has("bad")?["bad","✕","Hay algo que no encaja"]:(has("warn")?["warn","!","Casi todo encaja, pero hay cosas por revisar"]:(has("ok")?["ok","✓","Lo que elegiste encaja"]:["info","i",o.vi]));
+ var hasParsed=Object.keys(SEL).some(function(k){return SEL[k]._parsed});if(hasParsed&&!has("bad"))V=["info","i","No podemos confirmar la compatibilidad"];
  var vd=el("div","fd vd k k-"+V[0]);vd.appendChild(el("span","ic",V[1]));vd.appendChild(el("b","",V[2]));outE.appendChild(vd);
+ if(hasParsed)outE.appendChild(el("p","note","Se comparan solo los datos que pudimos reconocer del texto. No podemos confirmar la compatibilidad completa; revisa la ficha técnica o el manual."));
  var ord={bad:0,warn:1,info:2,ok:3},ic={bad:"✕",warn:"!",info:"i",ok:"✓"};
- F.sort(function(a,b){return ord[a.l]-ord[b.l]}).forEach(function(f){
+ var visible=F.map(function(f){
+  if(f.l==="ok"&&f.p.some(function(k){return SEL[k]&&SEL[k]._parsed}))
+   return{l:"info",p:f.p,t:"Un dato parece coincidir, pero falta confirmar",x:f.x+" Como el modelo no está en la lista, revisa la ficha técnica o el manual antes de comprar."};
+  return f
+ });
+ visible.sort(function(a,b){return ord[a.l]-ord[b.l]}).forEach(function(f){
   var d=el("div","fd k k-"+f.l),t=el("div");d.appendChild(el("span","ic",ic[f.l]));t.appendChild(el("b","",f.t));t.appendChild(el("p","",f.x));d.appendChild(t);outE.appendChild(d)});
  if(!F.length){outE.appendChild(el("p","note",o.m2))}
  gloss(outE)
@@ -866,20 +885,34 @@ KINDS.forEach(function(K,idx){
  var k=K[0],cb=el("div","cb k k-"+k),btn=el("button","cbb");btn.type="button";btn.setAttribute("aria-haspopup","listbox");btn.setAttribute("aria-expanded","false");
  btn.innerHTML='<span class="num"></span><span class="cbt"><small></small><span></span></span><span class="chev" aria-hidden="true">⌄</span>';
  btn.querySelector(".num").textContent=idx+1;
- var panel=el("div","cbp"),inp=document.createElement("input"),ul=document.createElement("ul"),act=-1,cur=[];
+ var panel=el("div","cbp"),inp=document.createElement("input"),ul=document.createElement("ul"),searchBox=el("div","csearch"),act=-1,cur=[];
  panel.hidden=true;inp.type="text";inp.placeholder="Escribe el componente (ej. "+o.ph[k]+")";inp.setAttribute("aria-label","Buscar "+K[1]);
- ul.setAttribute("role","listbox");panel.appendChild(inp);panel.appendChild(ul);cb.appendChild(btn);cb.appendChild(panel);list.appendChild(cb);
+ ul.setAttribute("role","listbox");panel.appendChild(inp);panel.appendChild(ul);panel.appendChild(searchBox);cb.appendChild(btn);cb.appendChild(panel);list.appendChild(cb);
  function choose(it){if(it)SEL[k]=it;else delete SEL[k];closeP();update();btn.focus()}
+ function showStoreSearch(q,noMatch,parsed){
+  searchBox.innerHTML="";if(!q.trim())return;
+  if(noMatch)searchBox.appendChild(el("p","note","No podemos confirmar la compatibilidad de «"+q.trim()+"». Revisa la ficha técnica o el manual; el modelo no se agregó al verificador."));
+  else if(parsed)searchBox.appendChild(el("p","note","Este modelo se agregó usando solo los datos que pudimos reconocer en el texto. No podemos confirmar la compatibilidad completa: revisa la ficha técnica o el manual."));
+  else searchBox.appendChild(el("p","note","Busca el modelo exacto en las tiendas seleccionadas. La búsqueda no cambia la selección del verificador."));
+  var ids=[].slice.call(document.querySelectorAll("#stores input:checked")).map(function(i){return i.value});
+  var selected=STORES.filter(function(s){return ids.indexOf(s.id)>-1});
+  if(!selected.length){searchBox.appendChild(el("p","note","Marca al menos una tienda para buscar."));return}
+  var state=document.querySelector("input[name=est]:checked");
+  searchBox.appendChild(links(q.trim(),selected,state?state.value:"any",k))
+ }
  function fill(q){
   var tk=nrm(q).split(" ").filter(Boolean);
   cur=CAT[k].filter(function(it){var h=nrm(it.n);return tk.every(function(t){return h.indexOf(t)>-1})});
-  var cu=(o.parse&&o.parse[k]&&tk.length)?o.parse[k](q):null;if(cu)cur.push(cu);
+  var cu=(o.parse&&o.parse[k]&&tk.length)?o.parse[k](q):null;if(cu){cu._parsed=true;cur.push(cu)}
   ul.innerHTML="";act=cur.length?0:-1;
   if(SEL[k]){var r=el("li","","Quitar selección");r.onclick=function(){choose(null)};ul.appendChild(r)}
-  if(!cur.length){var e=el("li","","No encontramos ese componente. Escribe el modelo completo (por ejemplo "+o.ph[k]+") y trataremos de reconocerlo.");e.style.cursor="default";ul.appendChild(e)}
-  cur.forEach(function(it,i){var li=el("li",i===act?"act":"");li.setAttribute("role","option");li.appendChild(document.createTextNode(it===cu?"Usar «"+q.trim()+"» como otro modelo":it.n));if(it.s)li.appendChild(el("small","",it.s));li.onclick=function(){choose(it)};ul.appendChild(li)})}
+  if(!cur.length){var e=el("li","","No podemos confirmar la compatibilidad. Revisa la ficha técnica o el manual.");e.style.cursor="default";ul.appendChild(e)}
+  cur.forEach(function(it,i){var li=el("li",i===act?"act":"");li.setAttribute("role","option");li.appendChild(document.createTextNode(it===cu?"Usar «"+q.trim()+"» como otro modelo":it.n));if(it.s)li.appendChild(el("small","",it.s));li.onclick=function(){choose(it)};ul.appendChild(li)});
+  showStoreSearch(q,!cur.length,!!cu)
+ }
+ var refreshSearch=function(){fill(inp.value)};
  function mark(){[].slice.call(ul.querySelectorAll("li[role=option]")).forEach(function(li,i){li.classList.toggle("act",i===act);if(i===act)li.scrollIntoView({block:"nearest"})})}
- btn.onclick=function(){if(OPEN&&OPEN.panel===panel){closeP();return}closeP();panel.hidden=false;btn.setAttribute("aria-expanded","true");OPEN={panel:panel,btn:btn,el:cb};inp.value="";fill("");inp.focus()};
+ btn.onclick=function(){if(OPEN&&OPEN.panel===panel){closeP();return}closeP();panel.hidden=false;btn.setAttribute("aria-expanded","true");OPEN={panel:panel,btn:btn,el:cb,inp:inp,refresh:refreshSearch};inp.value="";fill("");inp.focus()};
  inp.oninput=function(){fill(inp.value)};
  inp.onkeydown=function(e){
   if(e.key==="ArrowDown"){e.preventDefault();if(cur.length){act=(act+1)%cur.length;mark()}}
@@ -977,7 +1010,7 @@ function pCpu(t){
   var am4=g<=5,suf=m[3],ig=am4?(/^g/.test(suf)?1:0):(/^f/.test(suf)?0:1),pp=am4?"AM4":"AM5",mm=am4?"DDR4":"DDR5";
   return{n:"AMD Ryzen "+m[1]+" "+m[2]+suf.toUpperCase()+" (otro modelo)",p:pp,g:g,i:ig,m:mm,s:"Socket "+pp+" · "+mm+" · serie "+g+"000"+(ig?" · con gráficos integrados":" · sin gráficos integrados")}}
  return null}
-function pMb(t){var m=nrm(t).match(/\b([abhxz]\d{3})/);if(!m)return null;var c=m[1].toUpperCase(),r=CH.filter(function(x){return x[0]===c})[0];return r?mbItem(r,t.trim().slice(0,30)):null}
+function pMb(t){var m=nrm(t).match(/\b([abhxz]\d{3})/);if(!m)return null;var c=m[1].toUpperCase(),r=CH.filter(function(x){return x[0]===c})[0];if(!r)return null;var item=mbItem(r,t.trim().slice(0,30));item.m2=0;item.s+=" · ranura M.2 por confirmar";return item}
 function pGpu(t){var n=nrm(t),m=n.match(/\b(gt|gtx|rtx|rx|arc)\s*([a]?\d{3,4})(\s+(?:ti super|ti|super|xt|xtx|gre))?/);if(!m)return null;
  var k=(m[1]+" "+m[2]+(m[3]?" "+m[3].trim():"")).replace(/\s+/g," "),w=GW[k]||null;
  return{n:gpuName(k)+" (otro modelo)",w:w,arc:m[1]==="arc"?1:0,s:w?"Fuente recomendada: unos "+w+" W (aprox.)":"No sabemos los vatios que recomienda"}}
@@ -1045,10 +1078,10 @@ function pRamL(t){var n=nrmL(t),m=n.match(/ddr\s*([345])/);if(!m)return null;var
 function pSsdL(t){var n=nrmL(t),ty=null,sz=(n.match(/(\d{3,4})\s*gb/)||[])[1],tb=(n.match(/(\d)\s*tb/)||[])[1],lab=sz?sz+" GB":(tb?tb+" TB":"");
  if(/nvme|pcie/.test(n))ty="nvme";else if(/m\s?2/.test(n)&&/sata/.test(n))ty="m2sata";else if(/sata|2 5|hdd|ssd/.test(n)&&!/m\s?2/.test(n))ty="sata25";else if(/m\s?2/.test(n))ty="nvme";
  if(!ty)return null;return{n:{nvme:"SSD NVMe M.2",m2sata:"SSD M.2 SATA",sata25:"SSD SATA 2,5 pulgadas"}[ty]+(lab?" "+lab:"")+" (otro modelo)",t:ty,s:""}}
-function pChgL(t){var n=nrmL(t),m=n.match(/(\d{2,3})\s*w\b/)||n.match(/\b(\d{2,3})\b/);if(!m||+m[1]<20||+m[1]>330)return null;return{n:"Cargador de "+m[1]+" W (otro modelo)",w:+m[1],usbc:/usb c|usbc|type c/.test(n)?1:0,s:""}}
-function pScrL(t){var n=nrmL(t),m=n.match(/\b(1[0-8])(?:\s(\d))?\b/);if(!m)return null;var z=parseFloat(m[1]+(m[2]?"."+m[2]:""));return{n:'Pantalla de '+fm(z)+'" (otro modelo)',sz:z,rs:"",s:""}}
-function pKbL(t){var n=nrmL(t);return n.length<3?null:{n:"Teclado: "+t.trim().slice(0,30),d:/luz|retro/.test(n)?"luz":(/ingl|\bus\b/.test(n)?"en":"es"),s:""}}
-function pBatL(t){var n=nrmL(t);return n.length<3?null:{n:"Batería: "+t.trim().slice(0,30),d:/original/.test(n)?"orig":"comp",s:""}}
+function pChgL(t){var n=nrmL(t),m=n.match(/(\d{2,3})\s*w\b/);if(!m||+m[1]<20||+m[1]>330)return null;return{n:"Cargador de "+m[1]+" W (otro modelo)",w:+m[1],usbc:/usb c|usbc|type c/.test(n)?1:0,s:""}}
+function pScrL(t){var dec=t.match(/\b(1[0-8])[.,]\s?(\d)\b/i),unit=t.match(/\b(10|11|12|13|14|15|16|17|18)\s*(?:inch(?:es)?|in|pulg(?:adas)?|pulg)\b|\b(10|11|12|13|14|15|16|17|18)\s*["”]/i);if(!dec&&!unit)return null;var z=dec?parseFloat(dec[1]+"."+dec[2]):parseFloat(unit[1]||unit[2]);return{n:'Pantalla de '+fm(z)+'" (otro modelo)',sz:z,rs:"",s:""}}
+function pKbL(t){var n=nrmL(t),layout=/latino|espanol|spanish/.test(n)?"es":(/ingles|english|\bus\b/.test(n)?"en":""),light=/luz|retro|ilumin|backlit/.test(n);if(!layout&&!light)return null;return{n:"Teclado: "+t.trim().slice(0,30),d:light?"luz":layout,s:""}}
+function pBatL(t){var n=nrmL(t),original=/original/.test(n),compatible=/compatible/.test(n);if(!original&&!compatible)return null;return{n:"Batería: "+t.trim().slice(0,30),d:original?"orig":"comp",s:""}}
 var C=mkCompat({list:"lcList",out:"lcOut",svg:"lapsvg",clr:"lcClr",kinds:KL,cat:CAT,sel:SEL,check:check,parse:{scr:pScrL,kb:pKbL,bat:pBatL,chg:pChgL,ram:pRamL,ssd:pSsdL},ph:{scr:"15,6 Full HD",kb:"español",bat:"original",chg:"65",ram:"16 GB DDR4",ssd:"NVMe 500"},m1:"Cuéntanos un poco de tu laptop en el cuadro de arriba y elige las piezas que quieres revisar en los menús. No hace falta completarlos todos: por ejemplo, puedes revisar solo la memoria RAM.",m2:"Elige una pieza para revisarla.",vi:"Revisa los datos que faltan para poder comparar"});
 [["lcYear","year"],["lcDisk","disk"],["lcScr","scr"],["lcChg","chg"]].forEach(function(a){document.getElementById(a[0]).onchange=function(){LP[a[1]]=this.value;C.update()}});
 })();
